@@ -262,6 +262,10 @@
           <button id="btn-add-task" onclick="openAddModal()" class="bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-white font-semibold px-4 py-2.5 rounded-xl text-xs shadow-[0_0_20px_rgba(14,165,233,0.35)] transition items-center gap-1.5 active:scale-95 border border-sky-400/40 hidden">
             <span class="text-sm font-normal">+</span> Tugas Baru
           </button>
+          
+          <!-- FOTO PENGGUNA DI SEBELAH KIRI TOMBOL KELUAR -->
+          <img id="headerUserPhoto" src="" alt="Foto Profil" onerror="this.src='https://i.pravatar.cc/150'" class="w-10 h-10 rounded-full object-cover border-2 border-sky-400/60 shadow-[0_0_15px_rgba(56,189,248,0.3)] hidden">
+
           <button onclick="handleLogout()" class="glass-card hover:bg-sky-950/60 text-sky-200 font-medium px-4 py-2.5 rounded-xl text-xs border border-sky-500/30 transition active:scale-95">
             Keluar
           </button>
@@ -747,6 +751,13 @@
         document.getElementById('app-dashboard').classList.remove('hidden');
         
         document.getElementById('currentUserDisplay').textContent = currentUser;
+
+        // Tampilkan foto profil pengguna di header (sebelah kiri tombol Keluar)
+        const headerPhoto = document.getElementById('headerUserPhoto');
+        headerPhoto.src = teamMembers[selected].photo || 'https://i.pravatar.cc/150';
+        headerPhoto.title = currentUser;
+        headerPhoto.classList.remove('hidden');
+
         const roleBadge = document.getElementById('roleBadge');
         const btnAddTask = document.getElementById('btn-add-task');
         const btnAdminWarnings = document.getElementById('btn-admin-warnings');
@@ -781,6 +792,12 @@
     function handleLogout() {
       currentUser = null;
       document.getElementById('loginPassword').value = '';
+      
+      // Sembunyikan dan reset foto saat keluar
+      const headerPhoto = document.getElementById('headerUserPhoto');
+      headerPhoto.src = '';
+      headerPhoto.classList.add('hidden');
+
       document.getElementById('login-screen').classList.remove('hidden');
       document.getElementById('app-dashboard').classList.add('hidden');
       closePopup();
@@ -1533,8 +1550,8 @@
         'uba': 'background-color: rgba(34, 197, 94, 0.15); border-left: 3px solid #22c55e;',
         'wahyu': 'background-color: rgba(225, 29, 72, 0.15); border-left: 3px solid #e11d48;',
         'Aliyadi': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;',
-	'Rei': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;',
-	'Majid': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;'
+        'Rei': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;',
+        'Majid': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;'
       };
 
       return colorMap[primaryName] || 'background-color: rgba(15, 23, 42, 0.45); border-left: 3px solid #38bdf8;';
