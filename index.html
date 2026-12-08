@@ -588,17 +588,21 @@
       'Majid': { role: 'Tim Bogor', password: 'user123', photo: 'images/Majid.png' }
     };
 
-    const todayStr = new Date().toISOString().split('T')[0];
-    const tomorrowDate = new Date(Date.now() + 86400000);
-    const tomorrowStr = tomorrowDate.toISOString().split('T')[0];
+    function getLocalDateStr(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
 
-    const defaultAgendas = [
-      { id: 101, date: todayStr, title: 'Sprint Planning Meeting', time: '09:00 - 10:30 WIB', location: 'Ruang Meeting Utama', status: 'todo' },
-      { id: 102, date: tomorrowStr, title: 'Review Desain UI/UX & Client Brief', time: '13:30 - 15:00 WIB', location: 'Zoom Meeting', status: 'todo' }
-    ];
+    const todayStr = getLocalDateStr(0);
+    const tomorrowStr = getLocalDateStr(1);
 
     let tasks = [];
-    let agendas = JSON.parse(localStorage.getItem('agendas_list')) || defaultAgendas;
+    let agendas = [];
     let warnings = JSON.parse(localStorage.getItem('admin_warnings')) || [];
     let currentUser = null;
     let currentFilter = 'process';
@@ -607,6 +611,39 @@
     let isSyncing = false;
 
     function isAdmin() { return currentUser === 'Admin'; }
+
+    function normalizeAgenda(ag) {
+      return {
+        id: ag.id,
+        date: String(ag.date || '').slice(0, 10),
+        title: ag.title || '',
+        time: ag.time || '',
+        location: ag.location || '',
+        status: ag.status === 'done' ? 'done' : 'todo',
+        isNewForUser: ag.isNewForUser === true || ag.isNewForUser === 'true'
+      };
+    }
+
+    function getNewAgendasQueue() {
+      return JSON.parse(localStorage.getItem('new_agendas_queue')) || [];
+    }
+
+    function saveNewAgendasQueue(queue) {
+      localStorage.setItem('new_agendas_queue', JSON.stringify(queue));
+    }
+
+    function enqueueNewAgendaAlert(agendaId) {
+      const queue = getNewAgendasQueue();
+      if (!queue.includes(agendaId)) {
+        queue.push(agendaId);
+        saveNewAgendasQueue(queue);
+      }
+    }
+
+    function removeAgendaFromAlertQueue(agendaId) {
+      const queue = getNewAgendasQueue().filter(id => id != agendaId);
+      saveNewAgendasQueue(queue);
+    }
 
     function triggerNavbarLogoAnimation() {
       const logoEl = document.getElementById('navbarLogoContainer');
@@ -671,29 +708,52 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
     async function fetchTasksFromSheet() {
       if (isSyncing) return;
       try {
-        const response = await fetch(WEB_APP_URL);
+        const response = await fetch(WEB_APP_URL, { cache: 'no-store' });
         const data = await response.json();
+
         if (Array.isArray(data)) {
           tasks = data.map(t => ({
             ...t,
             deadline: t.deadline || t.dueDate || ''
           }));
-          checkNewTaskNotifications(tasks);
-          checkAdminWarnings();
-          render();
+          agendas = (JSON.parse(localStorage.getItem('agendas_list')) || []).map(normalizeAgenda);
+        } else if (data && typeof data === 'object') {
+          if (Array.isArray(data.tasks)) {
+            tasks = data.tasks.map(t => ({
+              ...t,
+              deadline: t.deadline || t.dueDate || ''
+            }));
+          }
+          if (Array.isArray(data.agendas)) {
+            agendas = data.agendas.map(normalizeAgenda);
+            localStorage.setItem('agendas_list', JSON.stringify(agendas));
+          } else {
+            agendas = (JSON.parse(localStorage.getItem('agendas_list')) || []).map(normalizeAgenda);
+          }
         }
+
+        checkNewTaskNotifications(tasks);
+        checkAdminWarnings();
+        checkAndShowReminders();
+        checkAdminTaskReminders();
+        render();
       } catch (error) {
         console.error("Gagal memuat data dari server:", error);
+        agendas = (JSON.parse(localStorage.getItem('agendas_list')) || []).map(normalizeAgenda);
+        checkAndShowReminders();
+        checkAdminTaskReminders();
+        render();
       }
     }
 
-    async function saveTasks() {
+    async function syncWorkspaceToSheet(toastMessage = 'Perubahan berhasil disinkronkan') {
+      localStorage.setItem('agendas_list', JSON.stringify(agendas));
       render();
       isSyncing = true;
       try {
@@ -701,9 +761,13 @@
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'saveAll', tasks: tasks })
+          body: JSON.stringify({
+            action: 'saveAll',
+            tasks: tasks,
+            agendas: agendas
+          })
         });
-        showToast('Perubahan berhasil disinkronkan', 'success');
+        showToast(toastMessage, 'success');
       } catch (error) {
         console.error("Gagal menyinkronkan data ke server:", error);
         showToast('Perubahan gagal disinkronkan ke server!', 'danger');
@@ -712,9 +776,12 @@
       }
     }
 
-    function saveAgendas() {
-      localStorage.setItem('agendas_list', JSON.stringify(agendas));
-      renderCalendar();
+    async function saveTasks() {
+      await syncWorkspaceToSheet('Perubahan berhasil disinkronkan');
+    }
+
+    async function saveAgendas(toastMessage = 'Jadwal kegiatan tersinkronkan') {
+      await syncWorkspaceToSheet(toastMessage);
     }
 
     function saveWarnings() {
@@ -774,8 +841,6 @@
 
         fetchTasksFromSheet();
         showToast(`Selamat datang, <b>${currentUser}</b>`, 'success');
-        checkAndShowReminders();
-        checkAdminTaskReminders();
 
         setInterval(triggerNavbarLogoAnimation, 120000);
       } else {
@@ -886,7 +951,7 @@
       else modal.classList.add('hidden');
     }
 
-    // Modal agenda / pengingat tugas mendekati deadline
+    // Modal pengingat tugas mendekati deadline khusus Admin
     function checkAdminTaskReminders() {
       if (!isAdmin()) return;
 
@@ -947,28 +1012,69 @@
       toggleAdminTaskReminderModal(true);
     }
 
+    // Pop-up Agenda Baru (dari Admin) + H-1 Pelaksanaan + Hari Pelaksanaan
     function checkAndShowReminders() {
-      const urgentAgendas = agendas.filter(a => a.date === todayStr || a.date === tomorrowStr);
-      if (urgentAgendas.length === 0) return;
+      if (!currentUser) return;
+
+      const currentToday = getLocalDateStr(0);
+      const currentTomorrow = getLocalDateStr(1);
+
+      const seenKey = `seen_agendas_${currentUser}`;
+      const seenIds = JSON.parse(localStorage.getItem(seenKey)) || [];
+      const queuedNewIds = getNewAgendasQueue();
+
+      const newAgendasForUser = !isAdmin()
+        ? agendas.filter(a => (queuedNewIds.includes(a.id) || a.isNewForUser) && !seenIds.includes(a.id))
+        : [];
+
+      const dueAgendas = agendas.filter(a => a.date === currentToday || a.date === currentTomorrow);
+
+      const combinedMap = new Map();
+      newAgendasForUser.forEach(ag => combinedMap.set(ag.id, { agenda: ag, isNew: true }));
+      dueAgendas.forEach(ag => {
+        const existing = combinedMap.get(ag.id);
+        combinedMap.set(ag.id, {
+          agenda: ag,
+          isNew: existing ? existing.isNew : false
+        });
+      });
+
+      const itemsToShow = Array.from(combinedMap.values());
+      if (itemsToShow.length === 0) return;
 
       const container = document.getElementById('reminderListContainer');
       container.innerHTML = '';
-      urgentAgendas.forEach(ag => {
-        const isToday = ag.date === todayStr;
-        const badgeLabel = isToday
-          ? `<span class="liquid-token text-rose-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Hari Ini</span>`
-          : `<span class="liquid-token text-sky-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Besok</span>`;
+
+      itemsToShow.forEach(({ agenda: ag, isNew }) => {
+        const badges = [];
+        if (isNew) {
+          badges.push(`<span class="liquid-token text-sky-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Agenda Baru</span>`);
+        }
+        if (ag.date === currentToday) {
+          badges.push(`<span class="liquid-token text-rose-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Hari Pelaksanaan</span>`);
+        } else if (ag.date === currentTomorrow) {
+          badges.push(`<span class="liquid-token text-amber-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">H-1 Pelaksanaan</span>`);
+        }
 
         const item = document.createElement('div');
         item.className = "p-4 liquid-token rounded-2xl flex flex-col gap-2.5 text-xs text-slate-200";
         item.innerHTML = `
-          <div class="flex justify-between items-center"><span class="font-medium text-sky-100">📅 ${ag.date}</span>${badgeLabel}</div>
-          <p class="font-bold text-white">${ag.title}</p>
+          <div class="flex justify-between items-center gap-2">
+            <span class="font-medium text-sky-100">📅 ${escapeHtml(ag.date)}</span>
+            <div class="flex items-center gap-1.5 flex-wrap">${badges.join('')}</div>
+          </div>
+          <p class="font-bold text-white">${escapeHtml(ag.title)}</p>
           <div class="text-[11px] text-slate-200 liquid-field p-3 rounded-xl">
-            <div>⏰ Waktu: ${ag.time || '-'} | 📍 Lokasi: ${ag.location || '-'}</div>
+            <div>⏰ Waktu: ${escapeHtml(ag.time || '-')} | 📍 Lokasi: ${escapeHtml(ag.location || '-')}</div>
           </div>`;
         container.appendChild(item);
       });
+
+      if (!isAdmin() && newAgendasForUser.length > 0) {
+        const updatedSeen = Array.from(new Set([...seenIds, ...newAgendasForUser.map(a => a.id)]));
+        localStorage.setItem(seenKey, JSON.stringify(updatedSeen));
+      }
+
       toggleReminderModal(true);
     }
 
@@ -1128,6 +1234,7 @@
 
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const currentToday = getLocalDateStr(0);
 
       for (let i = 0; i < firstDay; i++) {
         const emptyCell = document.createElement('div');
@@ -1138,7 +1245,7 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const dayAgendas = agendas.filter(a => a.date === dateStr);
-        const isToday = dateStr === todayStr;
+        const isToday = dateStr === currentToday;
 
         const dateCell = document.createElement('div');
         dateCell.onclick = () => openAgendaModal(dateStr);
@@ -1152,7 +1259,7 @@
             ${dotBadge}
           </div>
           <div class="text-[10px] text-sky-100 truncate space-y-1">
-            ${dayAgendas.slice(0, 1).map(a => `<div class="liquid-token text-sky-100 rounded-lg px-2 py-1 truncate font-medium">${a.title}</div>`).join('')}
+            ${dayAgendas.slice(0, 1).map(a => `<div class="liquid-token text-sky-100 rounded-lg px-2 py-1 truncate font-medium">${escapeHtml(a.title)}</div>`).join('')}
           </div>`;
         calendarGrid.appendChild(dateCell);
       }
@@ -1169,8 +1276,8 @@
 
     function openAgendaModal(dateStr) {
       document.getElementById('selectedAgendaDate').value = dateStr;
-      const options = { day: 'numeric', month: 'long', year: 'numeric' };
-      const formattedDate = new Date(dateStr).toLocaleDateString('id-ID', options);
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const formattedDate = new Date(y, m - 1, d).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('agendaModalTitle').textContent = `Agenda Kegiatan — ${formattedDate}`;
 
       resetAgendaForm();
@@ -1263,7 +1370,7 @@
       });
     }
 
-    function handleSaveAgenda(e) {
+    async function handleSaveAgenda(e) {
       e.preventDefault();
       if (!isAdmin()) return;
       const currentDateStr = document.getElementById('selectedAgendaDate').value;
@@ -1281,13 +1388,22 @@
           }
           return a;
         });
-        showToast('Agenda berhasil diperbarui', 'success');
+        await saveAgendas('Agenda berhasil diperbarui & disinkronkan');
       } else {
-        agendas.push({ id: Date.now(), date: currentDateStr, title, time, location, status: 'todo' });
-        showToast('Agenda ditambahkan', 'success');
+        const newAgendaId = Date.now();
+        agendas.push({
+          id: newAgendaId,
+          date: currentDateStr,
+          title,
+          time,
+          location,
+          status: 'todo',
+          isNewForUser: true
+        });
+        enqueueNewAgendaAlert(newAgendaId);
+        await saveAgendas('Agenda ditambahkan & disinkronkan');
       }
 
-      saveAgendas();
       resetAgendaForm();
       renderAgendaList(currentDateStr);
     }
@@ -1311,7 +1427,7 @@
       document.getElementById('agendaModalContent').scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleAgendaStatus(id, dateStr) {
+    async function toggleAgendaStatus(id, dateStr) {
       if (!isAdmin()) return;
       agendas = agendas.map(a => {
         if (a.id == id) {
@@ -1320,19 +1436,18 @@
         }
         return a;
       });
-      saveAgendas();
+      await saveAgendas('Status agenda diperbarui');
       renderAgendaList(dateStr);
-      showToast('Status agenda diperbarui', 'success');
     }
 
-    function deleteAgenda(id, dateStr) {
+    async function deleteAgenda(id, dateStr) {
       if (!isAdmin()) return;
       if (confirm("Apakah Anda yakin ingin menghapus agenda ini?")) {
         agendas = agendas.filter(a => a.id !== id);
-        saveAgendas();
+        removeAgendaFromAlertQueue(id);
+        await saveAgendas('Agenda dihapus & disinkronkan');
         renderAgendaList(dateStr);
         openAgendaModal(dateStr);
-        showToast('Agenda dihapus', 'danger');
       }
     }
 
