@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-[#0a1128]">
+<html lang="id" class="h-full bg-[#081014]">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SiMPan RN — Ultra Futuristic Workspace</title>
+  <title>SiMPan RN — Liquid Glass Command Center</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,169 +15,176 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
   <style>
     :root {
-      --bg-main: #0a1128;
-      --bg-card: rgba(15, 23, 42, 0.75);
-      /* Border kaca tembus pandang berwarna lembut */
-      --border-card: rgba(56, 189, 248, 0.22);
-      --border-separator: linear-gradient(90deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.1), rgba(56, 189, 248, 0.3));
-      --text-main: #f8fafc;
+      --bg-main: #070e12;
+      --text-main: #e8f4fa;
     }
 
-    body { 
-      font-family: 'Plus Jakarta Sans', sans-serif; 
-      background-color: var(--bg-main); 
-      color: var(--text-main); 
-      background-image: 
-        radial-gradient(at 15% 15%, rgba(14, 165, 233, 0.22) 0px, transparent 55%),
-        radial-gradient(at 85% 85%, rgba(37, 99, 235, 0.18) 0px, transparent 55%),
-        radial-gradient(at 50% 50%, rgba(56, 189, 248, 0.08) 0px, transparent 70%);
+    /* Tema Mystic Storm & Nature dengan Tekstur Liquid Ambient */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      background-image:
+        linear-gradient(180deg, rgba(7, 14, 18, 0.24) 0%, rgba(10, 23, 29, 0.18) 50%, rgba(6, 17, 22, 0.32) 100%),
+        url('images/storm-bg.jpg'),
+        radial-gradient(circle at 50% 12%, rgba(147, 197, 253, 0.12) 0%, rgba(59, 130, 246, 0.02) 45%, transparent 75%),
+        linear-gradient(180deg, #070e12 0%, #0a171d 40%, #061116 100%);
+      background-size: cover, cover, auto, auto;
+      background-position: center, center, center, center;
+      background-repeat: no-repeat, no-repeat, repeat, no-repeat;
       background-attachment: fixed;
+      position: relative;
     }
 
-    /* Efek Grid Hi-Tech Latar Belakang */
-    .tech-grid {
-      background-size: 40px 40px;
-      background-image: 
-        linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 18%, rgba(186, 230, 253, 0.04) 0%, rgba(4, 10, 14, 0.14) 80%);
+      z-index: -1;
     }
 
-    .glass-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-card);
-      box-shadow: 0 8px 32px 0 rgba(10, 17, 40, 0.6), inset 0 0 20px 0 rgba(56, 189, 248, 0.04);
+    /* Efek Liquid Glass Samar & Tembus Pandang */
+    .liquid-glass-card {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.03) 0%,
+        rgba(135, 190, 215, 0.01) 45%,
+        rgba(255, 255, 255, 0.025) 100%
+      );
+      backdrop-filter: blur(7px) saturate(120%);
+      -webkit-backdrop-filter: blur(7px) saturate(120%);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1.2px solid rgba(255, 255, 255, 0.36);
+      border-left: 1.2px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 18px 40px -14px rgba(0, 4, 12, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      overflow: hidden;
     }
 
-    /* Variasi Warna Lembut Gelas Tembus Pandang untuk Kartu Kanban + Efek 3D */
-    .glass-card-variant-0 {
-      background: rgba(14, 165, 233, 0.11);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-      border-left: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 16px 40px -8px rgba(14, 165, 233, 0.3), 0 8px 16px -4px rgba(10, 17, 40, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(14, 165, 233, 0.2);
-      transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .glass-card-variant-1 {
-      background: rgba(16, 185, 129, 0.1);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-      border-left: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 16px 40px -8px rgba(16, 185, 129, 0.28), 0 8px 16px -4px rgba(10, 17, 40, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(16, 185, 129, 0.2);
-      transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .glass-card-variant-2 {
-      background: rgba(245, 158, 11, 0.1);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-      border-left: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 16px 40px -8px rgba(245, 158, 11, 0.28), 0 8px 16px -4px rgba(10, 17, 40, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(245, 158, 11, 0.2);
-      transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .glass-card-variant-3 {
-      background: rgba(168, 85, 247, 0.1);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(192, 132, 252, 0.4);
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-      border-left: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 16px 40px -8px rgba(168, 85, 247, 0.28), 0 8px 16px -4px rgba(10, 17, 40, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(168, 85, 247, 0.2);
-      transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .glass-card-variant-4 {
-      background: rgba(244, 63, 94, 0.1);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-      border-left: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 16px 40px -8px rgba(244, 63, 94, 0.28), 0 8px 16px -4px rgba(10, 17, 40, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(244, 63, 94, 0.2);
-      transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    .liquid-glass-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+      opacity: 0.09;
+      mix-blend-mode: overlay;
     }
 
-    /* Efek Hover 3D Pop-up interaktif pada kartu */
-    [class*="glass-card-variant-"]:hover {
-      transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-4px) scale(1.01);
-      box-shadow: 0 22px 50px -10px rgba(56, 189, 248, 0.4), 0 12px 24px -6px rgba(10, 17, 40, 0.8), inset 0 1px 4px rgba(255, 255, 255, 0.45);
-      border-color: rgba(255, 255, 255, 0.6);
+    .liquid-pane {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.035) 0%,
+        rgba(110, 180, 215, 0.008) 50%,
+        rgba(56, 189, 248, 0.02) 100%
+      );
+      backdrop-filter: blur(6px) saturate(120%);
+      -webkit-backdrop-filter: blur(6px) saturate(120%);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1.2px solid rgba(255, 255, 255, 0.38);
+      border-left: 1.2px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 14px 34px -14px rgba(0, 4, 12, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
     }
 
-    .glass-card-hover:hover {
-      border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 12px 48px -10px rgba(14, 165, 233, 0.35), inset 0 0 25px 0 rgba(56, 189, 248, 0.1);
+    .liquid-pane::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.07) 0%, transparent 45%);
+      mix-blend-mode: screen;
     }
 
-    /* Pemisah Kaca Tembus Pandang Berwarna Lembut (Soft Colored Glass Separator) */
-    .glass-separator {
+    .liquid-pane:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 18px 40px -12px rgba(0, 4, 12, 0.5),
+        0 6px 18px -4px rgba(56, 189, 248, 0.14),
+        inset 0 1.2px 1.5px rgba(255, 255, 255, 0.42);
+    }
+
+    .liquid-token {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .liquid-field {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08), 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .liquid-separator {
       height: 1px;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.3) 50%, rgba(56, 189, 248, 0) 100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0) 100%);
       border: none;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.15);
-    }
-
-    .glass-divider-v {
-      width: 1px;
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.25) 50%, rgba(56, 189, 248, 0) 100%);
     }
 
     .progress-bar-fill { transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-    .drag-over { background-color: rgba(14, 165, 233, 0.25) !important; border-color: #38bdf8 !important; border-style: dashed !important; }
-    
+    .drag-over { background-color: rgba(56, 189, 248, 0.12) !important; border-color: #38bdf8 !important; border-style: dashed !important; }
+
     .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.25); border-radius: 9999px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
-    
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.22); border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.42); }
+
     .formatted-text {
       white-space: pre-wrap;
       word-break: break-word;
     }
 
     #taskNotificationPopup, #warningPopup {
-        display: none;
-        position: fixed;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 14px 28px;
-        border-radius: 16px;
-        font-weight: 600;
-        z-index: 99999;
-        cursor: pointer;
-        text-align: center;
-        backdrop-filter: blur(16px);
-        box-shadow: 0 20px 40px rgba(10, 17, 40, 0.7);
-        animation: blinker 1.5s ease-in-out infinite;
+      display: none;
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 28px;
+      border-radius: 18px;
+      font-weight: 600;
+      z-index: 99999;
+      cursor: pointer;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
+      animation: blinker 1.5s ease-in-out infinite;
     }
 
     #taskNotificationPopup {
-        top: 20px;
-        background-color: rgba(225, 29, 72, 0.85);
-        color: white;
-        border: 1px solid rgba(255, 255, 255, 0.25);
+      top: 20px;
+      background-color: rgba(190, 24, 93, 0.82);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     #warningPopup {
-        top: 85px;
-        background-color: rgba(127, 29, 29, 0.85);
-        color: #fecaca;
-        border: 1px solid rgba(248, 113, 113, 0.35);
+      top: 85px;
+      background-color: rgba(127, 29, 29, 0.85);
+      color: #fecaca;
+      border: 1px solid rgba(254, 202, 202, 0.35);
     }
 
     @keyframes blinker {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.6; }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
     }
 
     @keyframes rotateZoom3D {
@@ -191,13 +198,12 @@
       transform-style: preserve-3d;
     }
 
-    /* Efek Neon Glow Text */
-    .neon-text {
-      text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    .storm-neon {
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65), 0 0 14px rgba(186, 230, 253, 0.28);
     }
   </style>
 </head>
-<body class="antialiased min-h-screen selection:bg-sky-500 selection:text-white tech-grid">
+<body class="antialiased min-h-screen selection:bg-sky-300 selection:text-slate-950">
 
   <!-- POP-UP PEMBERITAHUAN TUGAS BARU -->
   <div id="taskNotificationPopup" onclick="closePopup()">
@@ -215,111 +221,111 @@
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
   <!-- SCREEN LOGIN -->
-  <div id="login-screen" class="fixed inset-0 bg-[#0a1128]/95 flex justify-center items-center z-50 p-4 tech-grid">
-    <div class="glass-card p-8 rounded-3xl max-w-md w-full border border-sky-500/30 text-slate-100 shadow-2xl relative overflow-hidden">
-      <div class="absolute -top-24 -right-24 w-48 h-48 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
-      
+  <div id="login-screen" class="fixed inset-0 bg-[#081014]/25 backdrop-blur-[2px] flex justify-center items-center z-50 p-4">
+    <div class="liquid-pane p-8 rounded-3xl max-w-md w-full text-slate-100 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-48 h-48 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-emerald-400/5 rounded-full blur-3xl pointer-events-none"></div>
+
       <div class="text-center mb-8 relative z-10">
-        <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[#0f172a]/90 text-sky-400 mb-4 border border-sky-500/35 shadow-[0_0_20px_rgba(56,189,248,0.25)] overflow-hidden">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl liquid-token text-sky-200 mb-4 overflow-hidden">
           <img src="images/brin.png" alt="Logo" class="w-full h-full object-contain p-2">
         </div>
-        <h2 class="text-2xl font-bold tracking-tight text-white neon-text">SiMPan <span class="text-sky-400 font-semibold">RN</span></h2>
-        <p class="text-xs text-sky-300/80 mt-1 font-medium tracking-wide">Sistem Manajemen Penugasan Rumah Negara — NextGen</p>
+        <h2 class="text-2xl font-bold tracking-tight text-white storm-neon">SiMPan <span class="text-sky-300 font-semibold">RN</span></h2>
+        <p class="text-xs text-sky-100/85 mt-1 font-medium tracking-wide">Sistem Manajemen Penugasan Rumah Negara — Liquid Glass</p>
       </div>
 
       <form onsubmit="handleLogin(event)" class="space-y-4 relative z-10">
         <div>
-          <label class="block text-xs font-medium text-sky-200/90 mb-1.5">Pengguna / Role</label>
-          <select id="loginUserSelect" class="w-full border border-sky-500/30 rounded-xl px-4 py-3 text-xs bg-[#0f172a]/85 text-slate-100 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 focus:outline-none transition shadow-inner"></select>
+          <label class="block text-xs font-medium text-sky-100/90 mb-1.5">Pengguna / Role</label>
+          <select id="loginUserSelect" class="w-full liquid-field rounded-xl px-4 py-3 text-xs text-slate-100 focus:ring-2 focus:ring-sky-300/40 focus:outline-none transition"></select>
         </div>
         <div>
-          <label class="block text-xs font-medium text-sky-200/90 mb-1.5">Password</label>
-          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full border border-sky-500/30 rounded-xl px-4 py-3 text-xs bg-[#0f172a]/85 text-slate-100 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 focus:outline-none transition shadow-inner">
+          <label class="block text-xs font-medium text-sky-100/90 mb-1.5">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full liquid-field rounded-xl px-4 py-3 text-xs text-slate-100 focus:ring-2 focus:ring-sky-300/40 focus:outline-none transition">
         </div>
-        <button type="submit" class="w-full bg-gradient-to-r from-sky-500 via-cyan-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold py-3 rounded-xl text-xs shadow-[0_0_25px_rgba(14,165,233,0.35)] transition duration-200 active:scale-[0.98] border border-sky-400/40">Masuk Workspace</button>
+        <button type="submit" class="w-full liquid-token hover:bg-white/10 text-white font-semibold py-3 rounded-xl text-xs transition duration-200 active:scale-[0.98]">Masuk Workspace</button>
       </form>
     </div>
   </div>
 
   <!-- DASHBOARD UTAMA -->
   <div id="app-dashboard" class="min-h-screen text-slate-100 hidden">
-    <header class="border-b border-sky-500/20 bg-[#0a1128]/90 sticky top-0 z-40 backdrop-blur-2xl shadow-[0_4px_30px_rgba(10,17,40,0.6)]">
+    <header class="border-b border-white/10 bg-[#09151c]/25 sticky top-0 z-40 backdrop-blur-md shadow-lg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <div class="flex items-center gap-4">
-          <div id="navbarLogoContainer" class="w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-sky-400 font-bold overflow-hidden shadow-[0_0_15px_rgba(56,189,248,0.25)] border border-sky-500/35 transition-all">
+          <div id="navbarLogoContainer" class="w-12 h-12 rounded-2xl liquid-token flex items-center justify-center text-sky-200 font-bold overflow-hidden transition-all">
             <img src="images/rn.png" alt="Logo" class="w-full h-full object-contain p-0.5">
           </div>
           <div>
-            <h1 class="text-base font-bold tracking-tight text-white leading-tight neon-text">SiMPan <span class="text-sky-400">RN</span></h1>
-            <p class="text-[11px] text-sky-300/80 mt-0.5 font-medium tracking-wide">Command Center Manajemen Rumah Negara</p>
+            <h1 class="text-base font-bold tracking-tight text-white leading-tight storm-neon">SiMPan <span class="text-sky-300">RN</span></h1>
+            <p class="text-[11px] text-sky-100/80 mt-0.5 font-medium tracking-wide">Command Center Manajemen Rumah Negara</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <button id="btn-admin-warnings" onclick="openWarningsModal()" class="bg-rose-950/70 hover:bg-rose-900/90 text-rose-300 font-medium px-4 py-2.5 rounded-xl text-xs transition items-center gap-1.5 active:scale-95 border border-rose-800/60 shadow-[0_0_15px_rgba(225,29,72,0.15)] hidden">
+          <button id="btn-admin-warnings" onclick="openWarningsModal()" class="liquid-token hover:bg-rose-500/20 text-rose-200 font-medium px-4 py-2.5 rounded-xl text-xs transition items-center gap-1.5 active:scale-95 hidden">
             <span>🚨</span> Kelola Teguran
           </button>
-          <button id="btn-add-task" onclick="openAddModal()" class="bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-white font-semibold px-4 py-2.5 rounded-xl text-xs shadow-[0_0_20px_rgba(14,165,233,0.35)] transition items-center gap-1.5 active:scale-95 border border-sky-400/40 hidden">
+          <button id="btn-add-task" onclick="openAddModal()" class="liquid-token hover:bg-white/10 text-sky-100 font-semibold px-4 py-2.5 rounded-xl text-xs transition items-center gap-1.5 active:scale-95 hidden">
             <span class="text-sm font-normal">+</span> Tugas Baru
           </button>
-          
-          <!-- FOTO PENGGUNA DI SEBELAH KIRI TOMBOL KELUAR -->
-          <img id="headerUserPhoto" src="" alt="Foto Profil" onerror="this.src='https://i.pravatar.cc/150'" class="h-14 w-auto object-contain hidden">
 
-          <button onclick="handleLogout()" class="glass-card hover:bg-sky-950/60 text-sky-200 font-medium px-4 py-2.5 rounded-xl text-xs border border-sky-500/30 transition active:scale-95">
+          <button onclick="handleLogout()" class="liquid-token hover:bg-white/10 text-sky-100 font-medium px-4 py-2.5 rounded-xl text-xs transition active:scale-95">
             Keluar
           </button>
+
+          <!-- FOTO PENGGUNA DI SEBELAH KANAN TOMBOL KELUAR -->
+          <img id="headerUserPhoto" src="" alt="Foto Profil" onerror="this.src='https://i.pravatar.cc/150'" class="h-14 w-auto object-contain hidden">
         </div>
       </div>
     </header>
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 mb-6">
-        <div class="glass-card p-1.5 rounded-2xl border border-sky-500/25 overflow-x-auto custom-scrollbar shadow-lg flex gap-1">
-          <button id="btn-process" onclick="setFilter('process')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500/25 text-sky-200 border border-sky-500/40 flex items-center gap-2 whitespace-nowrap transition shadow-[inset_0_0_10px_rgba(56,189,248,0.2)]">
-            <span>📊</span> Penugasan Tim RN <span id="rekapan-count-badge" class="bg-[#0f172a] text-sky-400 border border-sky-500/35 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+        <div class="liquid-glass-card p-1.5 rounded-2xl overflow-x-auto custom-scrollbar flex gap-1.5">
+          <button id="btn-process" onclick="setFilter('process')" class="px-4 py-2 rounded-xl text-xs font-semibold liquid-token text-sky-100 flex items-center gap-2 whitespace-nowrap transition">
+            <span>📊</span> Penugasan Tim RN <span id="rekapan-count-badge" class="liquid-token text-sky-200 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
           </button>
-          <button id="btn-mine" onclick="setFilter('mine')" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap transition">👤 Tugas Saya</button>
-          <button id="btn-team" onclick="setFilter('team')" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap transition">👥 Tugas Tim Saya</button>
-          <button id="btn-calendar" onclick="setFilter('calendar')" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap transition">📅 Jadwal Kegiatan</button>
+          <button id="btn-mine" onclick="setFilter('mine')" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-200/85 hover:text-white whitespace-nowrap transition">👤 Tugas Saya</button>
+          <button id="btn-team" onclick="setFilter('team')" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-200/85 hover:text-white whitespace-nowrap transition">👥 Tugas Tim Saya</button>
+          <button id="btn-calendar" onclick="setFilter('calendar')" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-200/85 hover:text-white whitespace-nowrap transition">📅 Jadwal Kegiatan</button>
         </div>
 
-        <div class="glass-card px-4 py-2.5 rounded-2xl border border-sky-500/25 flex items-center justify-between lg:justify-start gap-4 shadow-lg">
+        <div class="liquid-glass-card px-4 py-2.5 rounded-2xl flex items-center justify-between lg:justify-start gap-4">
           <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399] animate-pulse"></span>
-            <span class="text-xs font-medium text-slate-400">Pengguna:</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-300 shadow-[0_0_10px_#38bdf8] animate-pulse"></span>
+            <span class="text-xs font-medium text-slate-200/85">Pengguna:</span>
             <span id="currentUserDisplay" class="text-xs font-bold text-white tracking-wide"></span>
           </div>
-          <span id="roleBadge" class="text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider"></span>
+          <span id="roleBadge" class="text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider liquid-token"></span>
         </div>
       </div>
 
       <!-- PROGRESS & FILTER SECTION -->
       <section id="progress-section" class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6 hidden">
-        <div class="lg:col-span-1 glass-card p-4 rounded-2xl border border-sky-500/25 flex flex-col justify-between shadow-lg">
+        <div class="lg:col-span-1 liquid-pane p-4 rounded-3xl flex flex-col justify-between">
           <div class="flex justify-between items-center mb-2">
-            <h2 class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Progress Tim Proyek</h2>
-            <span id="progressPercent" class="text-[11px] font-bold text-sky-300 bg-sky-950/80 border border-sky-500/35 px-2.5 py-0.5 rounded-full shadow-inner">0%</span>
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Progress Tim Proyek</h2>
+            <span id="progressPercent" class="text-[11px] font-bold text-sky-100 liquid-token px-2.5 py-0.5 rounded-full">0%</span>
           </div>
-          <div class="w-full bg-[#0f172a] rounded-full h-2.5 mb-2 overflow-hidden border border-sky-500/25 shadow-inner">
-            <div id="progressBar" class="bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-600 h-2.5 rounded-full progress-bar-fill shadow-[0_0_15px_#0ea5e9]" style="width: 0%"></div>
+          <div class="w-full liquid-field rounded-full h-2.5 mb-2 overflow-hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-sky-400 via-sky-300 to-emerald-400 h-2.5 rounded-full progress-bar-fill" style="width: 0%"></div>
           </div>
-          <p id="progressText" class="text-[11px] text-slate-400 font-medium">0 dari 0 tugas selesai</p>
+          <p id="progressText" class="text-[11px] text-sky-100/80 font-medium">0 dari 0 tugas selesai</p>
         </div>
 
-        <div class="lg:col-span-2 glass-card p-4 rounded-2xl border border-sky-500/25 flex flex-col justify-between shadow-lg">
-          <h2 class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-2.5">Filter & Pencarian Cepat</h2>
+        <div class="lg:col-span-2 liquid-pane p-4 rounded-3xl flex flex-col justify-between">
+          <h2 class="text-[11px] font-bold uppercase tracking-wider text-sky-200 mb-2.5">Filter & Pencarian Cepat</h2>
           <div class="flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 text-xs">🔍</span>
-              <input type="text" id="searchInput" oninput="renderRekapanTable()" placeholder="Cari judul tugas atau penanggung jawab..." class="w-full pl-9 pr-3.5 py-2.5 text-xs bg-[#0f172a]/85 border border-sky-500/30 rounded-xl text-slate-100 placeholder-slate-400 focus:outline-none focus:border-sky-500 transition shadow-inner">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-sky-200/80 text-xs">🔍</span>
+              <input type="text" id="searchInput" oninput="renderRekapanTable()" placeholder="Cari judul tugas atau penanggung jawab..." class="w-full pl-9 pr-3.5 py-2.5 text-xs liquid-field rounded-xl text-slate-100 placeholder-slate-300/70 focus:outline-none transition">
             </div>
             <div class="flex items-center">
-              <select id="priorityFilter" onchange="renderRekapanTable()" class="text-xs bg-[#0f172a]/85 border border-sky-500/30 rounded-xl px-4 py-2.5 font-medium text-slate-100 focus:outline-none focus:border-sky-500 shadow-inner">
-                <option value="all">Semua Prioritas</option>
-                <option value="Tinggi">Prioritas Tinggi</option>
-                <option value="Sedang">Prioritas Sedang</option>
-                <option value="Rendah">Prioritas Rendah</option>
+              <select id="priorityFilter" onchange="renderRekapanTable()" class="text-xs liquid-field rounded-xl px-4 py-2.5 font-medium text-slate-100 focus:outline-none">
+                <option value="all" class="bg-[#0b161d] text-slate-100">Semua Prioritas</option>
+                <option value="Tinggi" class="bg-[#0b161d] text-slate-100">Prioritas Tinggi</option>
+                <option value="Sedang" class="bg-[#0b161d] text-slate-100">Prioritas Sedang</option>
+                <option value="Rendah" class="bg-[#0b161d] text-slate-100">Prioritas Rendah</option>
               </select>
             </div>
           </div>
@@ -327,94 +333,80 @@
       </section>
 
       <!-- JADWAL KEGIATAN -->
-      <section id="section-calendar" class="glass-card p-6 rounded-3xl border border-sky-500/25 mb-8 hidden shadow-2xl">
+      <section id="section-calendar" class="liquid-glass-card p-6 rounded-3xl mb-8 hidden">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-5">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-2">📅 Agenda & Kalender Kegiatan</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-sky-200 flex items-center gap-2">📅 Agenda & Kalender Kegiatan</h2>
           <div class="flex items-center gap-3">
-            <button onclick="prevMonth()" class="w-8 h-8 rounded-xl glass-card hover:bg-sky-950/80 transition text-slate-200 font-bold text-xs border border-sky-500/30 flex items-center justify-center">‹</button>
+            <button onclick="prevMonth()" class="w-8 h-8 rounded-xl liquid-token hover:bg-white/10 transition text-sky-100 font-bold text-xs flex items-center justify-center">‹</button>
             <span id="calendarMonthYear" class="text-xs font-bold text-white min-w-[130px] text-center tracking-wide"></span>
-            <button onclick="nextMonth()" class="w-8 h-8 rounded-xl glass-card hover:bg-sky-950/80 transition text-slate-200 font-bold text-xs border border-sky-500/30 flex items-center justify-center">›</button>
+            <button onclick="nextMonth()" class="w-8 h-8 rounded-xl liquid-token hover:bg-white/10 transition text-sky-100 font-bold text-xs flex items-center justify-center">›</button>
           </div>
         </div>
-        <hr class="glass-separator mb-5">
-        <div class="grid grid-cols-7 gap-2.5 text-center text-[10px] font-bold text-sky-400 uppercase tracking-widest mb-3">
+        <hr class="liquid-separator mb-5">
+        <div class="grid grid-cols-7 gap-2.5 text-center text-[10px] font-bold text-sky-200 uppercase tracking-widest mb-3">
           <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
         </div>
         <div id="calendarGrid" class="grid grid-cols-7 gap-2.5"></div>
       </section>
 
-      <!-- TABEL REKAPAN -->
-      <section id="section-rekapan-table" class="glass-card rounded-3xl border border-sky-500/25 overflow-hidden mb-8 hidden shadow-2xl">
-        <div class="p-5 bg-transparent flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+      <!-- TAMPILAN DATA KACA BENING BERLAPIS -->
+      <section id="section-rekapan-table" class="liquid-glass-card p-6 rounded-3xl mb-8 hidden">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
           <div>
             <h2 class="text-xs font-bold text-white uppercase tracking-wider">Data Penugasan Tim RN On Progress</h2>
-            <p class="text-[11px] text-sky-300/80 mt-0.5">Laporan tugas aktif yang memerlukan tindakan operasional</p>
           </div>
           <div class="flex items-center gap-2.5">
-            <button onclick="exportToExcel()" class="bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60 font-medium px-3.5 py-2 rounded-xl text-xs transition shadow-md">Excel</button>
-            <button onclick="exportToPDF()" class="bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700/60 font-medium px-3.5 py-2 rounded-xl text-xs transition shadow-md">PDF</button>
+            <button onclick="exportToExcel()" class="liquid-token hover:bg-emerald-400/20 text-emerald-200 font-medium px-3.5 py-2 rounded-xl text-xs transition">Excel</button>
+            <button onclick="exportToPDF()" class="liquid-token hover:bg-rose-400/20 text-rose-200 font-medium px-3.5 py-2 rounded-xl text-xs transition">PDF</button>
           </div>
         </div>
-        <hr class="glass-separator">
+        <hr class="liquid-separator mb-5">
 
-        <div class="overflow-x-auto custom-scrollbar">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr class="bg-[#0f172a]/70 text-sky-300 uppercase text-[10px] font-bold tracking-wider border-b border-sky-500/20">
-                <th class="py-4 px-4 whitespace-nowrap w-[22%]" style="min-width: 200px;">Tipe & Penanggung Jawab</th>
-                <th class="py-4 px-4 w-[22%]">Judul Tugas</th>
-                <th class="py-4 px-4 whitespace-nowrap w-[10%]">Prioritas</th>
-                <th class="py-4 px-4 w-[12%]">Deadline</th>
-                <th class="py-4 px-4 w-[20%]">Catatan</th>
-                <th class="py-4 px-4 text-center whitespace-nowrap w-[14%]">Status / Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="rekapan-table-body" class="text-slate-200"></tbody>
-          </table>
-        </div>
+        <div id="rekapan-glass-stack" class="space-y-4"></div>
+
+        <table class="hidden">
+          <tbody id="rekapan-table-body"></tbody>
+        </table>
       </section>
 
       <!-- KANBAN BOARD -->
       <div id="kanban-board-section" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Belum Dimulai -->
-        <div id="wrapper-todo" class="glass-card p-5 rounded-3xl border border-amber-500/30 shadow-2xl flex flex-col min-h-[700px] relative overflow-hidden" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'todo')">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500/80 shadow-[0_0_12px_#f59e0b]"></div>
+        <div id="wrapper-todo" class="liquid-glass-card p-5 rounded-3xl flex flex-col min-h-[700px] relative overflow-hidden" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'todo')">
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-sky-300/60 to-transparent"></div>
           <div class="flex justify-between items-center mb-4 pb-3 px-1">
             <div class="flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b]"></span>
-              <h3 class="font-bold text-xs uppercase tracking-wider text-amber-200">BELUM DIMULAI</h3>
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-300"></span>
+              <h3 class="font-bold text-xs uppercase tracking-wider text-sky-100">BELUM DIMULAI</h3>
             </div>
-            <span id="count-todo" class="bg-[#0f172a] text-amber-300 text-xs px-3.5 py-1 rounded-full font-bold border border-amber-500/35 shadow-inner">0</span>
+            <span id="count-todo" class="liquid-token text-sky-200 text-xs px-3.5 py-1 rounded-full font-bold">0</span>
           </div>
-          <hr class="glass-separator mb-4">
+          <hr class="liquid-separator mb-4">
           <div id="col-todo" class="space-y-5 flex-1"></div>
         </div>
 
-        <!-- Sedang Dikerjakan -->
-        <div id="wrapper-in-progress" class="glass-card p-5 rounded-3xl border border-sky-500/30 shadow-2xl flex flex-col min-h-[700px] relative overflow-hidden" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'in-progress')">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500/80 shadow-[0_0_12px_#0ea5e9]"></div>
+        <div id="wrapper-in-progress" class="liquid-glass-card p-5 rounded-3xl flex flex-col min-h-[700px] relative overflow-hidden" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'in-progress')">
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent"></div>
           <div class="flex justify-between items-center mb-4 pb-3 px-1">
             <div class="flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shadow-[0_0_10px_#0ea5e9]"></span>
-              <h3 class="font-bold text-xs uppercase tracking-wider text-sky-200">SEDANG DIKERJAKAN</h3>
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-300 animate-pulse"></span>
+              <h3 class="font-bold text-xs uppercase tracking-wider text-sky-100">SEDANG DIKERJAKAN</h3>
             </div>
-            <span id="count-in-progress" class="bg-[#0f172a] text-sky-300 text-xs px-3.5 py-1 rounded-full font-bold border border-sky-500/35 shadow-inner">0</span>
+            <span id="count-in-progress" class="liquid-token text-sky-200 text-xs px-3.5 py-1 rounded-full font-bold">0</span>
           </div>
-          <hr class="glass-separator mb-4">
+          <hr class="liquid-separator mb-4">
           <div id="col-in-progress" class="space-y-5 flex-1"></div>
         </div>
 
-        <!-- Selesai -->
-        <div id="wrapper-done" class="glass-card p-5 rounded-3xl border border-emerald-500/30 shadow-2xl flex flex-col min-h-[700px] relative overflow-hidden" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'done')">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500/80 shadow-[0_0_12px_#10b981]"></div>
+        <div id="wrapper-done" class="liquid-glass-card p-5 rounded-3xl flex flex-col min-h-[700px] relative overflow-hidden" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'done')">
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-300/60 to-transparent"></div>
           <div class="flex justify-between items-center mb-4 pb-3 px-1">
             <div class="flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981]"></span>
-              <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-200">SELESAI</h3>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+              <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-100">SELESAI</h3>
             </div>
-            <span id="count-done" class="bg-[#0f172a] text-emerald-300 text-xs px-3.5 py-1 rounded-full font-bold border border-emerald-500/35 shadow-inner">0</span>
+            <span id="count-done" class="liquid-token text-emerald-200 text-xs px-3.5 py-1 rounded-full font-bold">0</span>
           </div>
-          <hr class="glass-separator mb-4">
+          <hr class="liquid-separator mb-4">
           <div id="col-done" class="space-y-5 flex-1"></div>
         </div>
       </div>
@@ -422,76 +414,76 @@
   </div>
 
   <!-- MODAL KELOLA TEGURAN -->
-  <div id="warningsModal" class="fixed inset-0 bg-[#0a1128]/85 backdrop-blur-md hidden flex justify-center items-center p-4 z-50">
-    <div class="glass-card border border-sky-500/40 text-slate-100 rounded-3xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" id="warningsModalContent">
+  <div id="warningsModal" class="fixed inset-0 bg-[#070e12]/55 backdrop-blur-sm hidden flex justify-center items-center p-4 z-50">
+    <div class="liquid-pane text-slate-100 rounded-3xl max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto custom-scrollbar" id="warningsModalContent">
       <div class="flex justify-between items-center mb-4 pb-3">
         <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">🚨 Kelola Teguran Anggota Tim</h3>
-        <button type="button" onclick="toggleWarningsModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl glass-card hover:bg-sky-950 text-slate-300 border border-sky-500/30">✕</button>
+        <button type="button" onclick="toggleWarningsModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl liquid-token text-slate-200">✕</button>
       </div>
-      <hr class="glass-separator mb-5">
+      <hr class="liquid-separator mb-5">
 
-      <form id="warningForm" onsubmit="handleSendWarning(event)" class="mb-6 bg-[#0f172a]/75 p-4.5 rounded-2xl border border-sky-500/25 space-y-3.5 shadow-inner">
+      <form id="warningForm" onsubmit="handleSendWarning(event)" class="mb-6 liquid-field p-4 rounded-2xl space-y-3.5">
         <div>
-          <label class="block text-[11px] font-medium text-sky-200/90 mb-1">Pilih Anggota Tim</label>
-          <select id="warningTargetUser" required class="w-full border border-sky-500/30 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-sky-500 bg-[#0f172a] text-slate-100"></select>
+          <label class="block text-[11px] font-medium text-sky-100/90 mb-1">Pilih Anggota Tim</label>
+          <select id="warningTargetUser" required class="w-full liquid-field rounded-xl px-4 py-2.5 text-xs focus:outline-none text-slate-100"></select>
         </div>
         <div>
-          <label class="block text-[11px] font-medium text-sky-200/90 mb-1">Pesan Teguran / Peringatan</label>
-          <textarea id="warningMessage" rows="3" required placeholder="Contoh: Mohon segera selesaikan laporan..." class="w-full border border-sky-500/30 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-sky-500 bg-[#0f172a] text-slate-100 resize-none"></textarea>
+          <label class="block text-[11px] font-medium text-sky-100/90 mb-1">Pesan Teguran / Peringatan</label>
+          <textarea id="warningMessage" rows="3" required placeholder="Contoh: Mohon segera selesaikan laporan..." class="w-full liquid-field rounded-xl px-4 py-2.5 text-xs focus:outline-none text-slate-100 resize-none"></textarea>
         </div>
-        <button type="submit" class="w-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-medium py-2.5 rounded-xl text-xs border border-rose-500/40 transition shadow-[0_0_15px_rgba(225,29,72,0.35)]">Kirim Teguran Resmi</button>
+        <button type="submit" class="w-full liquid-token hover:bg-rose-500/20 text-white font-medium py-2.5 rounded-xl text-xs transition">Kirim Teguran Resmi</button>
       </form>
 
       <div class="space-y-3">
-        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Daftar Teguran Aktif yang Dikirim:</h4>
+        <h4 class="text-xs font-bold text-sky-100 uppercase tracking-wider">Daftar Teguran Aktif yang Dikirim:</h4>
         <div id="activeWarningsList" class="space-y-2.5 max-h-56 overflow-y-auto custom-scrollbar"></div>
       </div>
     </div>
   </div>
 
   <!-- MODAL TAMBAH/EDIT TUGAS -->
-  <div id="taskModal" class="fixed inset-0 bg-[#0a1128]/85 backdrop-blur-md hidden flex justify-center items-center p-4 z-50">
-    <div class="glass-card border border-sky-500/40 text-slate-100 rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" id="modalContent">
+  <div id="taskModal" class="fixed inset-0 bg-[#070e12]/55 backdrop-blur-sm hidden flex justify-center items-center p-4 z-50">
+    <div class="liquid-pane text-slate-100 rounded-3xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto custom-scrollbar" id="modalContent">
       <div class="flex justify-between items-center mb-4 pb-3">
         <h3 id="modalTitle" class="text-sm font-bold text-white uppercase tracking-wider">Tambah Tugas Baru</h3>
-        <button type="button" onclick="toggleModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl glass-card hover:bg-sky-950 text-slate-300 border border-sky-500/30">✕</button>
+        <button type="button" onclick="toggleModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl liquid-token text-slate-200">✕</button>
       </div>
-      <hr class="glass-separator mb-5">
+      <hr class="liquid-separator mb-5">
 
       <form id="taskForm" onsubmit="handleSaveTask(event)">
         <input type="hidden" id="editingTaskId" value="">
         <div class="mb-4">
-          <label class="block text-xs font-medium text-sky-200/90 mb-1.5">Judul Tugas</label>
-          <input type="text" id="taskTitle" required class="w-full border border-sky-500/30 bg-[#0f172a]/85 rounded-xl px-4 py-3 text-xs text-slate-100 focus:outline-none focus:border-sky-500 shadow-inner" placeholder="Contoh: Optimasi Performa">
+          <label class="block text-xs font-medium text-sky-100/90 mb-1.5">Judul Tugas</label>
+          <input type="text" id="taskTitle" required class="w-full liquid-field rounded-xl px-4 py-3 text-xs text-slate-100 focus:outline-none" placeholder="Contoh: Optimasi Performa">
         </div>
         <div class="mb-4">
-          <label class="block text-xs font-medium text-sky-200/90 mb-1.5">Penanggung Jawab:</label>
-          <div id="assigneesContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 bg-[#0f172a]/75 p-3.5 rounded-2xl border border-sky-500/30 max-h-40 overflow-y-auto custom-scrollbar shadow-inner"></div>
+          <label class="block text-xs font-medium text-sky-100/90 mb-1.5">Penanggung Jawab:</label>
+          <div id="assigneesContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 liquid-field p-3.5 rounded-2xl max-h-40 overflow-y-auto custom-scrollbar"></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           <div>
-            <label class="block text-xs font-medium text-sky-200/90 mb-1.5">Prioritas</label>
-            <select id="taskPriority" class="w-full border border-sky-500/30 bg-[#0f172a]/85 text-slate-100 rounded-xl px-3.5 py-3 text-xs focus:outline-none focus:border-sky-500 shadow-inner">
-              <option value="Tinggi">Tinggi</option>
-              <option value="Sedang">Sedang</option>
-              <option value="Rendah">Rendah</option>
+            <label class="block text-xs font-medium text-sky-100/90 mb-1.5">Prioritas</label>
+            <select id="taskPriority" class="w-full liquid-field text-slate-100 rounded-xl px-3.5 py-3 text-xs focus:outline-none">
+              <option value="Tinggi" class="bg-[#0b161d]">Tinggi</option>
+              <option value="Sedang" class="bg-[#0b161d]">Sedang</option>
+              <option value="Rendah" class="bg-[#0b161d]">Rendah</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-sky-200/90 mb-1.5">Deadline</label>
-            <input type="date" id="taskDueDate" required class="w-full border border-sky-500/30 bg-[#0f172a]/85 text-slate-100 rounded-xl px-3.5 py-3 text-xs focus:outline-none focus:border-sky-500 shadow-inner">
+            <label class="block text-xs font-medium text-sky-100/90 mb-1.5">Deadline</label>
+            <input type="date" id="taskDueDate" required class="w-full liquid-field text-slate-100 rounded-xl px-3.5 py-3 text-xs focus:outline-none">
           </div>
         </div>
         <div class="mb-5">
-          <label class="block text-xs font-medium text-sky-200/90 mb-1.5">Catatan</label>
-          <textarea id="taskNote" rows="3" class="w-full border border-sky-500/30 bg-[#0f172a]/85 text-slate-100 rounded-xl px-3.5 py-3 text-xs resize-none focus:outline-none focus:border-sky-500 shadow-inner"></textarea>
+          <label class="block text-xs font-medium text-sky-100/90 mb-1.5">Catatan</label>
+          <textarea id="taskNote" rows="4" class="w-full liquid-field text-slate-100 rounded-xl px-3.5 py-3 text-xs resize-none focus:outline-none"></textarea>
         </div>
-        <hr class="glass-separator mb-4">
+        <hr class="liquid-separator mb-4">
         <div class="flex justify-between items-center">
-          <button type="button" id="btn-delete-task-modal" onclick="deleteTaskFromModal()" class="px-4 py-2.5 text-xs font-medium text-rose-300 bg-rose-950/80 hover:bg-rose-900 rounded-xl border border-rose-800/60 hidden transition">Hapus Tugas</button>
+          <button type="button" id="btn-delete-task-modal" onclick="deleteTaskFromModal()" class="px-4 py-2.5 text-xs font-medium text-rose-200 liquid-token hidden transition">Hapus Tugas</button>
           <div class="flex gap-2.5 ml-auto">
-            <button type="button" onclick="toggleModal(false)" class="px-4 py-2.5 text-xs font-medium text-slate-300 glass-card hover:bg-sky-950 rounded-xl border border-sky-500/30 transition">Batal</button>
-            <button type="submit" class="px-4 py-2.5 text-xs font-semibold bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-white rounded-xl shadow-[0_0_15px_rgba(14,165,233,0.35)] border border-sky-400/40 transition">Simpan Tugas</button>
+            <button type="button" onclick="toggleModal(false)" class="px-4 py-2.5 text-xs font-medium text-slate-200 liquid-token rounded-xl transition">Batal</button>
+            <button type="submit" class="px-4 py-2.5 text-xs font-semibold liquid-token text-white rounded-xl transition">Simpan Tugas</button>
           </div>
         </div>
       </form>
@@ -499,48 +491,47 @@
   </div>
 
   <!-- MODAL AGENDA -->
-  <div id="agendaModal" class="fixed inset-0 bg-[#0a1128]/85 backdrop-blur-md hidden flex justify-center items-center p-4 z-50">
-    <div class="glass-card border border-sky-500/40 text-slate-100 rounded-3xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar" id="agendaModalContent">
+  <div id="agendaModal" class="fixed inset-0 bg-[#070e12]/55 backdrop-blur-sm hidden flex justify-center items-center p-4 z-50">
+    <div class="liquid-pane text-slate-100 rounded-3xl max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto custom-scrollbar" id="agendaModalContent">
       <div class="flex justify-between items-center mb-4 pb-3">
         <h3 id="agendaModalTitle" class="text-xs font-bold text-white uppercase tracking-wider">Agenda Kegiatan</h3>
-        <button type="button" onclick="toggleAgendaModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl glass-card hover:bg-sky-950 text-slate-300 border border-sky-500/30">✕</button>
+        <button type="button" onclick="toggleAgendaModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl liquid-token text-slate-200">✕</button>
       </div>
-      <hr class="glass-separator mb-5">
+      <hr class="liquid-separator mb-5">
 
-      <!-- Form Tambah / Edit Agenda -->
-      <form id="agendaForm" onsubmit="handleSaveAgenda(event)" class="mb-6 bg-[#0f172a]/75 p-4.5 rounded-2xl border border-sky-500/25 space-y-3.5 shadow-inner">
+      <form id="agendaForm" onsubmit="handleSaveAgenda(event)" class="mb-6 liquid-field p-4 rounded-2xl space-y-3.5">
         <input type="hidden" id="selectedAgendaDate" value="">
         <input type="hidden" id="editingAgendaId" value="">
         <div>
-          <label class="block text-[11px] font-medium text-sky-200/90 mb-1">Judul / Topik Agenda</label>
-          <input type="text" id="agendaTitle" required placeholder="Contoh: Sprint Planning" class="w-full border border-sky-500/30 rounded-xl px-4 py-2.5 text-xs bg-[#0f172a] text-slate-100 focus:outline-none focus:border-sky-500">
+          <label class="block text-[11px] font-medium text-sky-100/90 mb-1">Judul / Topik Agenda</label>
+          <input type="text" id="agendaTitle" required placeholder="Contoh: Sprint Planning" class="w-full liquid-field rounded-xl px-4 py-2.5 text-xs text-slate-100 focus:outline-none">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-[11px] font-medium text-sky-200/90 mb-1">Waktu (Jam)</label>
-            <input type="text" id="agendaTime" placeholder="09:00 - 11:00 WIB" class="w-full border border-sky-500/30 rounded-xl px-4 py-2.5 text-xs bg-[#0f172a] text-slate-100 focus:outline-none focus:border-sky-500">
+            <label class="block text-[11px] font-medium text-sky-100/90 mb-1">Waktu (Jam)</label>
+            <input type="text" id="agendaTime" placeholder="09:00 - 11:00 WIB" class="w-full liquid-field rounded-xl px-4 py-2.5 text-xs text-slate-100 focus:outline-none">
           </div>
           <div>
-            <label class="block text-[11px] font-medium text-sky-200/90 mb-1">Lokasi / Ruangan</label>
-            <input type="text" id="agendaLocation" placeholder="Ruang Utama / Zoom" class="w-full border border-sky-500/30 rounded-xl px-4 py-2.5 text-xs bg-[#0f172a] text-slate-100 focus:outline-none focus:border-sky-500">
+            <label class="block text-[11px] font-medium text-sky-100/90 mb-1">Lokasi / Ruangan</label>
+            <input type="text" id="agendaLocation" placeholder="Ruang Utama / Zoom" class="w-full liquid-field rounded-xl px-4 py-2.5 text-xs text-slate-100 focus:outline-none">
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="rescheduleFieldWrapper" style="display: none;">
           <div>
-            <label class="block text-[11px] font-medium text-amber-300 mb-1">Reschedule Tanggal Baru</label>
-            <input type="date" id="agendaNewDate" class="w-full border border-sky-500/30 rounded-xl px-4 py-2.5 text-xs bg-[#0f172a] text-slate-100 focus:outline-none focus:border-sky-500">
+            <label class="block text-[11px] font-medium text-sky-200 mb-1">Reschedule Tanggal Baru</label>
+            <input type="date" id="agendaNewDate" class="w-full liquid-field rounded-xl px-4 py-2.5 text-xs text-slate-100 focus:outline-none">
           </div>
         </div>
         <div class="flex gap-2.5 pt-1">
-          <button type="button" id="btnCancelAgendaEdit" onclick="resetAgendaForm()" class="w-1/3 glass-card hover:bg-sky-950 text-slate-300 font-medium py-2.5 rounded-xl text-xs border border-sky-500/30 transition hidden">Batal Edit</button>
-          <button type="submit" id="btnSubmitAgenda" class="w-full bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-white font-medium py-2.5 rounded-xl text-xs transition shadow-[0_0_15px_rgba(14,165,233,0.35)] border border-sky-400/40">Tambah Agenda</button>
+          <button type="button" id="btnCancelAgendaEdit" onclick="resetAgendaForm()" class="w-1/3 liquid-token text-slate-200 font-medium py-2.5 rounded-xl text-xs transition hidden">Batal Edit</button>
+          <button type="submit" id="btnSubmitAgenda" class="w-full liquid-token text-white font-medium py-2.5 rounded-xl text-xs transition">Tambah Agenda</button>
         </div>
       </form>
 
       <div class="space-y-3">
         <div class="flex justify-between items-center">
-          <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Daftar Kegiatan Tanggal Ini:</h4>
-          <button type="button" id="btnShowAddAgendaForm" onclick="showAddAgendaForm()" class="bg-sky-950 hover:bg-sky-900 text-sky-300 border border-sky-500/40 text-[10px] font-bold px-3 py-1.5 rounded-xl transition shadow-md hidden">
+          <h4 class="text-xs font-bold text-sky-100 uppercase tracking-wider">Daftar Kegiatan Tanggal Ini:</h4>
+          <button type="button" id="btnShowAddAgendaForm" onclick="showAddAgendaForm()" class="liquid-token text-sky-200 text-[10px] font-bold px-3 py-1.5 rounded-xl transition hidden">
             + Tambah Kegiatan
           </button>
         </div>
@@ -550,29 +541,29 @@
   </div>
 
   <!-- MODAL REMINDER -->
-  <div id="reminderModal" class="fixed inset-0 bg-[#0a1128]/85 backdrop-blur-md hidden flex justify-center items-center p-4 z-50">
-    <div class="glass-card border border-sky-500/40 text-slate-100 rounded-3xl max-w-lg w-full p-6 shadow-2xl max-h-[85vh] overflow-y-auto custom-scrollbar" id="reminderModalContent">
+  <div id="reminderModal" class="fixed inset-0 bg-[#070e12]/55 backdrop-blur-sm hidden flex justify-center items-center p-4 z-50">
+    <div class="liquid-pane text-slate-100 rounded-3xl max-w-lg w-full p-6 max-h-[85vh] overflow-y-auto custom-scrollbar" id="reminderModalContent">
       <div class="flex justify-between items-center mb-4 pb-3">
         <h3 class="text-xs font-bold uppercase tracking-wider text-white">🔔 Pengingat Agenda Penting</h3>
-        <button type="button" onclick="toggleReminderModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl glass-card hover:bg-sky-950 text-slate-300 border border-sky-500/30">✕</button>
+        <button type="button" onclick="toggleReminderModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl liquid-token text-slate-200">✕</button>
       </div>
-      <hr class="glass-separator mb-4">
+      <hr class="liquid-separator mb-4">
       <div id="reminderListContainer" class="space-y-3 mb-5 max-h-60 overflow-y-auto custom-scrollbar"></div>
-      <button type="button" onclick="toggleReminderModal(false)" class="w-full bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-white font-semibold py-3 rounded-xl text-xs transition shadow-[0_0_15px_rgba(14,165,233,0.35)] border border-sky-400/40">Saya Mengerti</button>
+      <button type="button" onclick="toggleReminderModal(false)" class="w-full liquid-token text-white font-semibold py-3 rounded-xl text-xs transition">Saya Mengerti</button>
     </div>
   </div>
 
   <!-- MODAL REMINDER TUGAS KHUSUS ADMIN -->
-  <div id="adminTaskReminderModal" class="fixed inset-0 bg-[#0a1128]/85 backdrop-blur-md hidden flex justify-center items-center p-4 z-50">
-    <div class="glass-card border border-sky-500/40 text-slate-100 rounded-3xl max-w-xl w-full p-6 shadow-2xl max-h-[85vh] overflow-y-auto custom-scrollbar" id="adminTaskReminderModalContent">
+  <div id="adminTaskReminderModal" class="fixed inset-0 bg-[#070e12]/55 backdrop-blur-sm hidden flex justify-center items-center p-4 z-50">
+    <div class="liquid-pane text-slate-100 rounded-3xl max-w-xl w-full p-6 max-h-[85vh] overflow-y-auto custom-scrollbar" id="adminTaskReminderModalContent">
       <div class="flex justify-between items-center mb-4 pb-3">
         <h3 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">⚠️ Pengingat: Tugas Mendekati Deadline (7 Hari ke Depan)</h3>
-        <button type="button" onclick="toggleAdminTaskReminderModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl glass-card hover:bg-sky-950 text-slate-300 border border-sky-500/30">✕</button>
+        <button type="button" onclick="toggleAdminTaskReminderModal(false)" class="w-8 h-8 flex items-center justify-center rounded-xl liquid-token text-slate-200">✕</button>
       </div>
-      <hr class="glass-separator mb-4">
-      <p class="text-xs text-sky-300/80 mb-3.5">Berikut adalah daftar tugas aktif yang deadline-nya jatuh dalam waktu 7 hari ke depan atau sudah terlewat (overdue):</p>
+      <hr class="liquid-separator mb-4">
+      <p class="text-xs text-sky-100/80 mb-3.5">Berikut adalah daftar tugas aktif yang deadline-nya jatuh dalam waktu 7 hari ke depan atau sudah terlewat (overdue):</p>
       <div id="adminTaskReminderListContainer" class="space-y-3 mb-5 max-h-64 overflow-y-auto custom-scrollbar"></div>
-      <button type="button" onclick="toggleAdminTaskReminderModal(false)" class="w-full bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-white font-semibold py-3 rounded-xl text-xs transition shadow-[0_0_15px_rgba(14,165,233,0.35)] border border-sky-400/40">Saya Mengerti</button>
+      <button type="button" onclick="toggleAdminTaskReminderModal(false)" class="w-full liquid-token text-white font-semibold py-3 rounded-xl text-xs transition">Saya Mengerti</button>
     </div>
   </div>
 
@@ -620,48 +611,52 @@
     function triggerNavbarLogoAnimation() {
       const logoEl = document.getElementById('navbarLogoContainer');
       if (!logoEl) return;
-      
       logoEl.classList.add('animate-3d-zoom');
-      setTimeout(() => {
-        logoEl.classList.remove('animate-3d-zoom');
-      }, 2000);
+      setTimeout(() => { logoEl.classList.remove('animate-3d-zoom'); }, 2000);
     }
 
     function checkNewTaskNotifications(fetchedTasks) {
-        if (isAdmin() || !currentUser) return;
-        const seenKey = `seen_tasks_${currentUser}`;
-        let seenTaskIds = JSON.parse(localStorage.getItem(seenKey)) || [];
-        let hasNewAssignedTask = false;
+      if (isAdmin() || !currentUser) return;
+      const seenKey = `seen_tasks_${currentUser}`;
+      let seenTaskIds = JSON.parse(localStorage.getItem(seenKey)) || [];
+      let hasNewAssignedTask = false;
 
-        fetchedTasks.forEach(t => {
-            if (t.assignees && t.assignees.includes(currentUser)) {
-                if (!seenTaskIds.includes(t.id)) {
-                    hasNewAssignedTask = true;
-                    seenTaskIds.push(t.id);
-                }
-            }
-        });
-
-        if (hasNewAssignedTask) {
-            localStorage.setItem(seenKey, JSON.stringify(seenTaskIds));
-            document.getElementById('taskNotificationPopup').style.display = 'block';
+      fetchedTasks.forEach(t => {
+        if (t.assignees && t.assignees.includes(currentUser)) {
+          if (!seenTaskIds.includes(t.id)) {
+            hasNewAssignedTask = true;
+            seenTaskIds.push(t.id);
+          }
         }
+      });
+
+      if (hasNewAssignedTask) {
+        localStorage.setItem(seenKey, JSON.stringify(seenTaskIds));
+        document.getElementById('taskNotificationPopup').style.display = 'block';
+      }
     }
 
     function checkAdminWarnings() {
-        if (isAdmin() || !currentUser) return;
-        const userWarnings = warnings.filter(w => w.targetUser === currentUser);
-        if (userWarnings.length > 0) {
-            const latestWarning = userWarnings[userWarnings.length - 1];
-            document.getElementById('warningPopupText').textContent = latestWarning.message;
-            document.getElementById('warningPopup').style.display = 'block';
-        }
+      if (isAdmin() || !currentUser) return;
+      const userWarnings = warnings.filter(w => w.targetUser === currentUser);
+      if (userWarnings.length > 0) {
+        const latestWarning = userWarnings[userWarnings.length - 1];
+        document.getElementById('warningPopupText').textContent = latestWarning.message;
+        document.getElementById('warningPopup').style.display = 'block';
+      }
     }
 
     function closePopup() {
-        document.getElementById('taskNotificationPopup').style.display = 'none';
-        document.getElementById('warningPopup').style.display = 'none';
+      const taskPopup = document.getElementById('taskNotificationPopup');
+      const warnPopup = document.getElementById('warningPopup');
+      if (taskPopup) taskPopup.style.display = 'none';
+      if (warnPopup) warnPopup.style.display = 'none';
     }
+
+    // Tutup semua pop-up saat klik di mana saja pada halaman
+    document.addEventListener('pointerdown', () => {
+      closePopup();
+    });
 
     function formatNumberedText(text) {
       if (!text) return '';
@@ -699,7 +694,7 @@
     }
 
     async function saveTasks() {
-      render(); 
+      render();
       isSyncing = true;
       try {
         await fetch(WEB_APP_URL, {
@@ -729,13 +724,13 @@
     function showToast(message, type = 'info', duration = 3500) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      let bgColor = 'glass-card border-sky-500/40 text-slate-100 shadow-2xl';
-      if (type === 'danger') bgColor = 'bg-rose-950/90 border-rose-800/80 text-rose-200 shadow-2xl backdrop-blur-md';
-      if (type === 'success') bgColor = 'bg-emerald-950/90 border-emerald-800/80 text-emerald-200 shadow-2xl backdrop-blur-md';
-      if (type === 'warning') bgColor = 'bg-amber-950/90 border-amber-800/80 text-amber-200 shadow-2xl backdrop-blur-md';
+      let bgColor = 'liquid-pane text-slate-100';
+      if (type === 'danger') bgColor = 'liquid-pane text-rose-100 border-rose-500/30';
+      if (type === 'success') bgColor = 'liquid-pane text-emerald-100 border-emerald-500/30';
+      if (type === 'warning') bgColor = 'liquid-pane text-amber-100 border-amber-500/30';
 
-      toast.className = `${bgColor} border p-4 rounded-2xl text-xs font-semibold flex items-start justify-between gap-3 transition-all duration-300 opacity-0 translate-y-4 pointer-events-auto`;
-      toast.innerHTML = `<div class="flex items-center gap-2.5"><span>✦</span><div>${message}</div></div><button onclick="this.parentElement.remove()" class="font-bold text-sm opacity-60 hover:opacity-100">&times;</button>`;
+      toast.className = `${bgColor} p-4 rounded-2xl text-xs font-semibold flex items-start justify-between gap-3 transition-all duration-300 opacity-0 translate-y-4 pointer-events-auto`;
+      toast.innerHTML = `<div class="flex items-center gap-2.5"><span>✦</span><div>${message}</div></div><button onclick="this.parentElement.remove()" class="font-bold text-sm opacity-70 hover:opacity-100">&times;</button>`;
       container.appendChild(toast);
       setTimeout(() => toast.classList.remove('opacity-0', 'translate-y-4'), 10);
       setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-4'); setTimeout(() => toast.remove(), 300); }, duration);
@@ -750,10 +745,8 @@
         currentUser = selected;
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('app-dashboard').classList.remove('hidden');
-        
         document.getElementById('currentUserDisplay').textContent = currentUser;
 
-        // Tampilkan foto profil pengguna di header (sebelah kiri tombol Keluar)
         const headerPhoto = document.getElementById('headerUserPhoto');
         headerPhoto.src = teamMembers[selected].photo || 'https://i.pravatar.cc/150';
         headerPhoto.title = currentUser;
@@ -762,17 +755,17 @@
         const roleBadge = document.getElementById('roleBadge');
         const btnAddTask = document.getElementById('btn-add-task');
         const btnAdminWarnings = document.getElementById('btn-admin-warnings');
-        
+
         if (isAdmin()) {
           roleBadge.textContent = "ADMIN";
-          roleBadge.className = "text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-wider bg-purple-950/90 text-purple-300 border border-purple-700/80 shadow-[0_0_10px_rgba(168,85,247,0.3)]";
+          roleBadge.className = "text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-wider liquid-token text-sky-200";
           btnAddTask.classList.remove('hidden');
           btnAddTask.classList.add('flex');
           btnAdminWarnings.classList.remove('hidden');
           btnAdminWarnings.classList.add('flex');
         } else {
           roleBadge.textContent = "MEMBER";
-          roleBadge.className = "text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-wider bg-sky-950/90 text-sky-300 border border-sky-700/80 shadow-[0_0_10px_rgba(56,189,248,0.3)]";
+          roleBadge.className = "text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-wider liquid-token text-slate-200";
           btnAddTask.classList.remove('flex');
           btnAddTask.classList.add('hidden');
           btnAdminWarnings.classList.remove('flex');
@@ -793,8 +786,7 @@
     function handleLogout() {
       currentUser = null;
       document.getElementById('loginPassword').value = '';
-      
-      // Sembunyikan dan reset foto saat keluar
+
       const headerPhoto = document.getElementById('headerUserPhoto');
       headerPhoto.src = '';
       headerPhoto.classList.add('hidden');
@@ -828,6 +820,7 @@
           const opt = document.createElement('option');
           opt.value = name;
           opt.textContent = `${name} (${teamMembers[name].role})`;
+          opt.className = 'bg-[#0b161d] text-slate-100';
           select.appendChild(opt);
         }
       });
@@ -864,18 +857,18 @@
       const container = document.getElementById('activeWarningsList');
       container.innerHTML = '';
       if (warnings.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada teguran aktif.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-300 italic">Belum ada teguran aktif.</p>`;
         return;
       }
       warnings.forEach(w => {
         const item = document.createElement('div');
-        item.className = "p-3.5 bg-[#0f172a] border border-sky-500/25 rounded-2xl flex justify-between items-center text-xs text-slate-300 shadow-inner";
+        item.className = "p-3.5 liquid-token rounded-2xl flex justify-between items-center text-xs text-slate-200";
         item.innerHTML = `
           <div>
-            <div class="font-bold text-rose-400">🚨 Untuk: ${w.targetUser} <span class="text-[10px] text-slate-400">(${w.date})</span></div>
-            <p class="text-slate-300 mt-1">${escapeHtml(w.message)}</p>
+            <div class="font-bold text-rose-300">🚨 Untuk: ${w.targetUser} <span class="text-[10px] text-slate-300">(${w.date})</span></div>
+            <p class="text-slate-200 mt-1">${escapeHtml(w.message)}</p>
           </div>
-          <button onclick="deleteWarning(${w.id})" class="bg-rose-950 hover:bg-rose-900 text-rose-300 px-3.5 py-1.5 rounded-xl border border-rose-800 transition shadow-sm">Hapus</button>
+          <button onclick="deleteWarning(${w.id})" class="liquid-token hover:bg-rose-500/20 text-rose-200 px-3.5 py-1.5 rounded-xl transition">Hapus</button>
         `;
         container.appendChild(item);
       });
@@ -893,6 +886,7 @@
       else modal.classList.add('hidden');
     }
 
+    // Modal agenda / pengingat tugas mendekati deadline
     function checkAdminTaskReminders() {
       if (!isAdmin()) return;
 
@@ -907,7 +901,7 @@
         if (t.status === 'done') return false;
         const deadlineStr = t.deadline || t.dueDate;
         if (!deadlineStr) return false;
-        
+
         const taskDate = new Date(deadlineStr);
         if (isNaN(taskDate.getTime())) return false;
         taskDate.setHours(0, 0, 0, 0);
@@ -927,23 +921,23 @@
 
         let badgeLabel = '';
         if (taskDate < today) {
-          badgeLabel = `<span class="bg-rose-950 text-rose-300 border border-rose-800 text-[10px] px-2.5 py-0.5 rounded font-semibold">Overdue</span>`;
+          badgeLabel = `<span class="liquid-token text-rose-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Overdue</span>`;
         } else if (taskDate.getTime() === today.getTime()) {
-          badgeLabel = `<span class="bg-amber-950 text-amber-300 border border-amber-800 text-[10px] px-2.5 py-0.5 rounded font-semibold">Deadline Hari Ini</span>`;
+          badgeLabel = `<span class="liquid-token text-amber-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Deadline Hari Ini</span>`;
         } else {
-          badgeLabel = `<span class="bg-sky-950 text-sky-300 border border-sky-800 text-[10px] px-2.5 py-0.5 rounded font-semibold">Dalam 7 Hari</span>`;
+          badgeLabel = `<span class="liquid-token text-sky-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Dalam 7 Hari</span>`;
         }
 
         const formattedDate = taskDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
         const item = document.createElement('div');
-        item.className = "p-4 bg-[#0f172a] border border-sky-500/25 rounded-2xl flex flex-col gap-2.5 text-xs text-slate-300 shadow-inner";
+        item.className = "p-4 liquid-token rounded-2xl flex flex-col gap-2.5 text-xs text-slate-200";
         item.innerHTML = `
           <div class="flex justify-between items-center">
-            <span class="font-medium text-slate-300">📅 Deadline: ${formattedDate}</span>
+            <span class="font-medium text-sky-100">📅 Deadline: ${formattedDate}</span>
             ${badgeLabel}
           </div>
           <p class="font-bold text-white">${escapeHtml(task.title)}</p>
-          <div class="text-[11px] text-slate-300 bg-[#0a1128] p-3 rounded-xl border border-sky-500/20 flex justify-between items-center">
+          <div class="text-[11px] text-slate-200 liquid-field p-3 rounded-xl flex justify-between items-center">
             <div>👤 PIC: <b>${task.assignees.join(', ')}</b></div>
             <div>Prioritas: <span class="font-semibold">${task.priority}</span></div>
           </div>`;
@@ -961,16 +955,16 @@
       container.innerHTML = '';
       urgentAgendas.forEach(ag => {
         const isToday = ag.date === todayStr;
-        const badgeLabel = isToday 
-          ? `<span class="bg-rose-950 text-rose-300 border border-rose-800 text-[10px] px-2.5 py-0.5 rounded font-semibold">Hari Ini</span>` 
-          : `<span class="bg-amber-950 text-amber-300 border border-amber-800 text-[10px] px-2.5 py-0.5 rounded font-semibold">Besok</span>`;
+        const badgeLabel = isToday
+          ? `<span class="liquid-token text-rose-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Hari Ini</span>`
+          : `<span class="liquid-token text-sky-200 text-[10px] px-2.5 py-0.5 rounded-full font-semibold">Besok</span>`;
 
         const item = document.createElement('div');
-        item.className = "p-4 bg-[#0f172a] border border-sky-500/25 rounded-2xl flex flex-col gap-2.5 text-xs text-slate-300 shadow-inner";
+        item.className = "p-4 liquid-token rounded-2xl flex flex-col gap-2.5 text-xs text-slate-200";
         item.innerHTML = `
-          <div class="flex justify-between items-center"><span class="font-medium text-slate-300">📅 ${ag.date}</span>${badgeLabel}</div>
+          <div class="flex justify-between items-center"><span class="font-medium text-sky-100">📅 ${ag.date}</span>${badgeLabel}</div>
           <p class="font-bold text-white">${ag.title}</p>
-          <div class="text-[11px] text-slate-300 bg-[#0a1128] p-3 rounded-xl border border-sky-500/20">
+          <div class="text-[11px] text-slate-200 liquid-field p-3 rounded-xl">
             <div>⏰ Waktu: ${ag.time || '-'} | 📍 Lokasi: ${ag.location || '-'}</div>
           </div>`;
         container.appendChild(item);
@@ -1025,8 +1019,8 @@
       const btnProcess = document.getElementById('btn-process');
       const btnCalendar = document.getElementById('btn-calendar');
 
-      const activeClass = "px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500/25 text-sky-200 border border-sky-500/40 flex items-center gap-2 whitespace-nowrap transition shadow-[inset_0_0_10px_rgba(56,189,248,0.2)]";
-      const inactiveClass = "px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap transition";
+      const activeClass = "px-4 py-2 rounded-xl text-xs font-semibold liquid-token text-sky-100 flex items-center gap-2 whitespace-nowrap transition";
+      const inactiveClass = "px-4 py-2 rounded-xl text-xs font-medium text-slate-200/85 hover:text-white whitespace-nowrap transition";
 
       btnProcess.className = (filter === 'process') ? activeClass : inactiveClass;
       btnMine.className = (filter === 'mine') ? activeClass.replace('flex items-center gap-2 ', '') : inactiveClass.replace('flex items-center gap-2 ', '');
@@ -1113,8 +1107,8 @@
 
       const parent = el.parentElement;
       const textarea = document.createElement('textarea');
-      textarea.className = "w-full text-xs p-3 bg-[#0f172a] border border-sky-400/50 rounded-xl resize-none text-slate-100 focus:outline-none shadow-inner";
-      textarea.rows = 3;
+      textarea.className = "w-full text-xs p-3.5 liquid-field rounded-xl resize-none text-slate-100 focus:outline-none";
+      textarea.rows = 4;
       textarea.value = task.note || '';
       textarea.onblur = function() { updateTaskNote(id, this.value); };
 
@@ -1127,7 +1121,7 @@
       const year = calendarDate.getFullYear();
       const month = calendarDate.getMonth();
       const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-      
+
       document.getElementById('calendarMonthYear').textContent = `${monthNames[month]} ${year}`;
       const calendarGrid = document.getElementById('calendarGrid');
       calendarGrid.innerHTML = '';
@@ -1137,7 +1131,7 @@
 
       for (let i = 0; i < firstDay; i++) {
         const emptyCell = document.createElement('div');
-        emptyCell.className = "h-28 rounded-2xl border border-sky-500/10 opacity-20 bg-[#0f172a]/20";
+        emptyCell.className = "h-28 rounded-2xl border border-sky-200/10 opacity-20 liquid-field";
         calendarGrid.appendChild(emptyCell);
       }
 
@@ -1148,12 +1142,9 @@
 
         const dateCell = document.createElement('div');
         dateCell.onclick = () => openAgendaModal(dateStr);
-        dateCell.className = `h-28 p-3 rounded-2xl border transition cursor-pointer flex flex-col justify-between shadow-lg hover:border-sky-400`;
-        dateCell.style.backgroundColor = isToday ? 'rgba(14, 165, 233, 0.15)' : 'rgba(15, 23, 42, 0.65)';
-        dateCell.style.backdropFilter = 'blur(16px)';
-        dateCell.style.borderColor = isToday ? '#38bdf8' : 'rgba(56, 189, 248, 0.22)';
+        dateCell.className = `h-28 p-3 rounded-2xl liquid-pane transition cursor-pointer flex flex-col justify-between ${isToday ? 'ring-1 ring-sky-400' : ''}`;
 
-        let dotBadge = dayAgendas.length > 0 ? `<span class="text-[9px] text-sky-200 bg-sky-950 px-2 py-0.5 rounded-full border border-sky-500/35 font-bold shadow-sm">${dayAgendas.length} Agenda</span>` : '';
+        let dotBadge = dayAgendas.length > 0 ? `<span class="text-[9px] text-sky-200 liquid-token px-2 py-0.5 rounded-full font-bold">${dayAgendas.length} Agenda</span>` : '';
 
         dateCell.innerHTML = `
           <div class="flex justify-between items-center">
@@ -1161,7 +1152,7 @@
             ${dotBadge}
           </div>
           <div class="text-[10px] text-sky-100 truncate space-y-1">
-            ${dayAgendas.slice(0, 1).map(a => `<div class="bg-[#0f172a] text-sky-200 border border-sky-500/30 rounded-lg px-2 py-1 truncate font-medium shadow-inner">${a.title}</div>`).join('')}
+            ${dayAgendas.slice(0, 1).map(a => `<div class="liquid-token text-sky-100 rounded-lg px-2 py-1 truncate font-medium">${a.title}</div>`).join('')}
           </div>`;
         calendarGrid.appendChild(dateCell);
       }
@@ -1178,12 +1169,10 @@
 
     function openAgendaModal(dateStr) {
       document.getElementById('selectedAgendaDate').value = dateStr;
-      
       const options = { day: 'numeric', month: 'long', year: 'numeric' };
       const formattedDate = new Date(dateStr).toLocaleDateString('id-ID', options);
-      
       document.getElementById('agendaModalTitle').textContent = `Agenda Kegiatan — ${formattedDate}`;
-      
+
       resetAgendaForm();
       renderAgendaList(dateStr);
 
@@ -1208,7 +1197,7 @@
       document.getElementById('btnSubmitAgenda').textContent = 'Tambah Agenda';
       document.getElementById('rescheduleFieldWrapper').style.display = 'none';
       document.getElementById('btnCancelAgendaEdit').classList.add('hidden');
-      
+
       document.getElementById('agendaForm').style.display = 'block';
       document.getElementById('btnShowAddAgendaForm').classList.add('hidden');
     }
@@ -1219,7 +1208,7 @@
       document.getElementById('btnSubmitAgenda').textContent = 'Tambah Agenda';
       document.getElementById('rescheduleFieldWrapper').style.display = 'none';
       document.getElementById('btnCancelAgendaEdit').classList.add('hidden');
-      
+
       const dateStr = document.getElementById('selectedAgendaDate').value;
       const dayAgendas = agendas.filter(a => a.date === dateStr);
       const agendaFormEl = document.getElementById('agendaForm');
@@ -1240,33 +1229,33 @@
       const dayAgendas = agendas.filter(a => a.date === dateStr);
 
       if (dayAgendas.length === 0) {
-        listContainer.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-4">Tidak ada kegiatan pada tanggal ini.</p>`;
+        listContainer.innerHTML = `<p class="text-xs text-slate-300 italic text-center py-4">Tidak ada kegiatan pada tanggal ini.</p>`;
         return;
       }
 
       dayAgendas.forEach(a => {
         const item = document.createElement('div');
         const isDone = a.status === 'done';
-        item.className = `p-4 rounded-2xl border text-xs space-y-2.5 transition shadow-inner ${isDone ? 'bg-emerald-950/40 border-emerald-800/60 opacity-80 text-emerald-200' : 'bg-[#0f172a] border-sky-500/25 text-slate-300'}`;
-        
+        item.className = `p-4 liquid-token rounded-2xl text-xs space-y-2.5 transition ${isDone ? 'opacity-75 text-emerald-200' : 'text-slate-200'}`;
+
         let actionButtons = '';
         if (isAdmin()) {
           actionButtons = `
             <div class="flex items-center gap-1.5 flex-wrap pt-1.5">
-              <button onclick="toggleAgendaStatus(${a.id}, '${dateStr}')" class="${isDone ? 'bg-[#0a1128] text-slate-300 border-sky-500/30' : 'bg-emerald-900 text-emerald-200 border-emerald-700/60'} text-[10px] px-3 py-1.5 rounded-xl border transition font-semibold shadow-sm">
+              <button onclick="toggleAgendaStatus(${a.id}, '${dateStr}')" class="liquid-token text-[10px] px-3 py-1.5 rounded-xl transition font-semibold">
                 ${isDone ? 'Batalkan Selesai' : '✓ Selesai'}
               </button>
-              <button onclick="startEditAgenda(${a.id})" class="bg-sky-900 text-sky-200 border border-sky-700/60 text-[10px] px-3 py-1.5 rounded-xl transition font-semibold shadow-sm">Edit / Reschedule</button>
-              <button onclick="deleteAgenda(${a.id}, '${dateStr}')" class="bg-rose-900 text-rose-200 border border-rose-700/60 text-[10px] px-3 py-1.5 rounded-xl transition font-semibold shadow-sm">Hapus</button>
+              <button onclick="startEditAgenda(${a.id})" class="liquid-token text-[10px] px-3 py-1.5 rounded-xl transition font-semibold">Edit / Reschedule</button>
+              <button onclick="deleteAgenda(${a.id}, '${dateStr}')" class="liquid-token text-rose-200 text-[10px] px-3 py-1.5 rounded-xl transition font-semibold">Hapus</button>
             </div>`;
         }
 
         item.innerHTML = `
           <div class="flex justify-between items-start gap-2">
-            <span class="font-bold text-white ${isDone ? 'line-through text-emerald-300' : ''}">📌 ${escapeHtml(a.title)}</span>
-            ${isDone ? '<span class="text-[10px] bg-emerald-950 text-emerald-300 px-2.5 py-0.5 rounded-full font-bold border border-emerald-800">SELESAI</span>' : ''}
+            <span class="font-bold text-white ${isDone ? 'line-through text-emerald-200' : ''}">📌 ${escapeHtml(a.title)}</span>
+            ${isDone ? '<span class="text-[10px] liquid-token text-emerald-200 px-2.5 py-0.5 rounded-full font-bold">SELESAI</span>' : ''}
           </div>
-          <div class="text-[11px] text-sky-200/90 bg-[#0a1128] p-2.5 rounded-xl border border-sky-500/20">
+          <div class="text-[11px] text-sky-100/90 liquid-field p-2.5 rounded-xl">
             ⏰ Waktu: ${escapeHtml(a.time || '-')} | 📍 Lokasi: ${escapeHtml(a.location || '-')}
           </div>
           ${actionButtons}`;
@@ -1288,13 +1277,7 @@
       if (editingId) {
         agendas = agendas.map(a => {
           if (a.id == editingId) {
-            return {
-              ...a,
-              title,
-              time,
-              location,
-              date: newDate ? newDate : a.date
-            };
+            return { ...a, title, time, location, date: newDate ? newDate : a.date };
           }
           return a;
         });
@@ -1318,7 +1301,7 @@
       document.getElementById('agendaTime').value = agenda.time || '';
       document.getElementById('agendaLocation').value = agenda.location || '';
       document.getElementById('agendaNewDate').value = agenda.date;
-      
+
       document.getElementById('agendaForm').style.display = 'block';
       document.getElementById('rescheduleFieldWrapper').style.display = 'block';
       document.getElementById('btnSubmitAgenda').textContent = 'Simpan Perubahan';
@@ -1367,33 +1350,31 @@
     }
 
     function getPriorityBadge(priority) {
-      const common = "text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider inline-block border whitespace-nowrap shadow-sm";
-      if (priority === 'Tinggi') return `<span class="${common} text-rose-300 bg-rose-950 border-rose-800">TINGGI</span>`;
-      if (priority === 'Sedang') return `<span class="${common} text-amber-300 bg-amber-950 border-amber-800">SEDANG</span>`;
-      return `<span class="${common} text-slate-300 bg-slate-900 border-slate-700">RENDAH</span>`;
+      const common = "text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider inline-block liquid-token whitespace-nowrap";
+      if (priority === 'Tinggi') return `<span class="${common} text-rose-300">TINGGI</span>`;
+      if (priority === 'Sedang') return `<span class="${common} text-sky-200">SEDANG</span>`;
+      return `<span class="${common} text-slate-200">RENDAH</span>`;
     }
 
     function getTypeBadge(assignees) {
-      if (assignees.length > 1) return `<span class="text-[10px] font-bold px-3 py-1 rounded-full text-indigo-300 bg-indigo-950 border border-indigo-800 whitespace-nowrap shadow-sm">👥 Tim (${assignees.length})</span>`;
-      return `<span class="text-[10px] font-bold px-3 py-1 rounded-full text-sky-300 bg-sky-950 border border-sky-800 whitespace-nowrap shadow-sm">👤 Individu</span>`;
+      if (assignees.length > 1) return `<span class="text-[10px] font-bold px-3 py-1 rounded-full text-sky-100 liquid-token whitespace-nowrap">👥 Tim (${assignees.length})</span>`;
+      return `<span class="text-[10px] font-bold px-3 py-1 rounded-full text-sky-200 liquid-token whitespace-nowrap">👤 Individu</span>`;
     }
 
     function getDueDateBadge(dueDate, status) {
-      if (!dueDate) return `<span class="text-xs text-slate-400">-</span>`;
-      
+      if (!dueDate) return `<span class="text-xs text-slate-300">-</span>`;
+
       const taskDate = new Date(dueDate);
-      if (isNaN(taskDate.getTime())) {
-        return `<span class="text-xs text-slate-400">-</span>`;
-      }
+      if (isNaN(taskDate.getTime())) return `<span class="text-xs text-slate-300">-</span>`;
 
       taskDate.setHours(0,0,0,0);
       const today = new Date(); today.setHours(0,0,0,0);
       const formattedDate = taskDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
-      if (status === 'done') return `<span class="text-xs text-emerald-400 inline-flex items-center gap-1 font-medium">📅 ${formattedDate}</span>`;
-      if (taskDate < today) return `<span class="text-xs font-bold text-rose-300 bg-rose-950 border border-rose-800 px-3 py-1 rounded-xl inline-flex items-center gap-1.5 leading-relaxed shadow-sm">⚠️ Overdue (${formattedDate})</span>`;
-      if (taskDate.getTime() === today.getTime()) return `<span class="text-xs font-bold text-amber-300 bg-amber-950 border border-amber-800 px-3 py-1 rounded-xl inline-flex items-center gap-1.5 leading-relaxed shadow-sm">⏰ Hari Ini (${formattedDate})</span>`;
-      return `<span class="text-xs text-sky-200 bg-[#0f172a] px-3 py-1 rounded-xl border border-sky-500/25 inline-flex items-center gap-1.5 leading-relaxed font-medium shadow-inner">📅 ${formattedDate}</span>`;
+      if (status === 'done') return `<span class="text-xs text-emerald-300 liquid-token px-3 py-1 rounded-xl inline-flex items-center gap-1 font-medium">📅 ${formattedDate}</span>`;
+      if (taskDate < today) return `<span class="text-xs font-bold text-rose-300 liquid-token px-3 py-1 rounded-xl inline-flex items-center gap-1.5">⚠️ Overdue (${formattedDate})</span>`;
+      if (taskDate.getTime() === today.getTime()) return `<span class="text-xs font-bold text-amber-300 liquid-token px-3 py-1 rounded-xl inline-flex items-center gap-1.5">⏰ Hari Ini (${formattedDate})</span>`;
+      return `<span class="text-xs text-sky-100 liquid-token px-3 py-1 rounded-xl inline-flex items-center gap-1.5 font-medium">📅 ${formattedDate}</span>`;
     }
 
     function populateDropdowns() {
@@ -1403,11 +1384,14 @@
       assigneesContainer.innerHTML = '';
 
       Object.keys(teamMembers).forEach(name => {
-        loginSelect.appendChild(Object.assign(document.createElement('option'), { value: name, textContent: `${name} (${teamMembers[name].role})` }));
+        const opt = Object.assign(document.createElement('option'), { value: name, textContent: `${name} (${teamMembers[name].role})` });
+        opt.className = 'bg-[#0b161d] text-slate-100';
+        loginSelect.appendChild(opt);
+
         if (name !== 'Admin') {
           const checkLabel = document.createElement('label');
-          checkLabel.className = 'flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#0f172a] cursor-pointer text-xs font-medium text-slate-300 transition';
-          checkLabel.innerHTML = `<input type="checkbox" value="${name}" class="assignee-checkbox rounded bg-[#0f172a] border-sky-500/30 text-sky-500 focus:ring-sky-500 w-4 h-4"><span>${name}</span>`;
+          checkLabel.className = 'flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 cursor-pointer text-xs font-medium text-slate-200 transition';
+          checkLabel.innerHTML = `<input type="checkbox" value="${name}" class="assignee-checkbox rounded liquid-field text-sky-400 w-4 h-4"><span>${name}</span>`;
           assigneesContainer.appendChild(checkLabel);
         }
       });
@@ -1420,7 +1404,7 @@
       const kanbanBoardSection = document.getElementById('kanban-board-section');
       const calendarSection = document.getElementById('section-calendar');
       const progressSection = document.getElementById('progress-section');
-      
+
       document.getElementById('rekapan-count-badge').textContent = tasks.filter(t => t.status === 'todo' || t.status === 'in-progress').length;
 
       if (currentFilter === 'process') {
@@ -1471,45 +1455,44 @@
             card.ondragend = handleDragEnd;
           }
 
-          const variantClass = `glass-card-variant-${index % 5}`;
-          card.className = `${canInteract ? 'cursor-grab' : 'opacity-85'} ${variantClass} p-5 rounded-3xl`;
+          card.className = `${canInteract ? 'cursor-grab' : 'opacity-80'} liquid-pane p-5`;
 
-          let avatarsHTML = '<div class="flex flex-wrap items-center gap-2.5 p-2.5 bg-[#0f172a]/75 border border-sky-500/20 rounded-2xl shadow-inner">';
+          let avatarsHTML = '<div class="flex flex-wrap items-center gap-3 p-3 liquid-field rounded-2xl">';
           task.assignees.forEach(name => {
             const m = teamMembers[name] || { photo: 'https://i.pravatar.cc/150' };
             avatarsHTML += `
               <div class="flex flex-col items-center flex-shrink-0">
-                <img src="${m.photo}" title="${name}" class="h-8 w-8 rounded-full ring-2 ring-sky-500/40 object-cover">
-                <span class="text-[9px] text-sky-200 mt-1 font-medium max-w-[55px] truncate text-center">${name}</span>
+                <img src="${m.photo}" title="${name}" class="h-12 w-12 rounded-full ring-2 ring-sky-300/60 object-cover shadow-md">
+                <span class="text-[10px] text-sky-100 mt-1.5 font-semibold max-w-[68px] truncate text-center">${name}</span>
               </div>`;
           });
           avatarsHTML += '</div>';
 
-          const editBtnHTML = isAdmin() ? `<button onclick="openEditModal(${task.id})" class="text-sky-400 hover:text-sky-200 text-sm p-1.5 rounded-xl glass-card border border-sky-500/30">✏️</button>` : '';
+          const editBtnHTML = isAdmin() ? `<button onclick="openEditModal(${task.id})" class="text-sky-200 hover:text-white text-sm p-1.5 rounded-xl liquid-token">✏️</button>` : '';
 
           card.innerHTML = `
-            <div class="flex justify-between items-start mb-3.5 gap-2 pb-3 border-b border-sky-500/20">
+            <div class="flex justify-between items-start mb-3.5 gap-2 pb-3 border-b border-white/10">
               <div class="flex items-center gap-2 flex-wrap">${getTypeBadge(task.assignees)} ${getPriorityBadge(task.priority)}</div>
               <div>${editBtnHTML}</div>
             </div>
-            <div class="font-bold text-white text-sm mb-3.5 formatted-text ${task.status === 'done' ? 'line-through text-slate-400' : ''}">${formatNumberedText(task.title)}</div>
-            <div class="mb-4 pb-3 border-b border-sky-500/20">${getDueDateBadge(task.deadline || task.dueDate, task.status)}</div>
+            <div class="font-bold text-white text-sm mb-3.5 formatted-text ${task.status === 'done' ? 'line-through text-slate-300' : ''}">${formatNumberedText(task.title)}</div>
+            <div class="mb-4 pb-3 border-b border-white/10">${getDueDateBadge(task.deadline || task.dueDate, task.status)}</div>
             <div class="mb-4">
-              <div class="flex justify-between items-center mb-1.5"><label class="text-[10px] uppercase text-sky-300 font-bold tracking-wider">Catatan:</label></div>
-              <div ondblclick="${canInteract ? `makeNoteEditable(this, ${task.id})` : ''}" class="text-xs p-3 bg-[#0f172a]/65 border border-sky-500/20 rounded-2xl text-slate-300 max-h-28 overflow-y-auto custom-scrollbar font-medium shadow-inner">${formatNumberedText(task.note) || '<span class="text-slate-400 italic">Belum ada catatan...</span>'}</div>
+              <div class="flex justify-between items-center mb-1.5"><label class="text-[10px] uppercase text-sky-200 font-bold tracking-wider">Catatan:</label></div>
+              <div ondblclick="${canInteract ? `makeNoteEditable(this, ${task.id})` : ''}" class="text-xs p-3.5 liquid-field rounded-2xl text-slate-200 min-h-[84px] max-h-36 overflow-y-auto custom-scrollbar font-medium leading-relaxed">${formatNumberedText(task.note) || '<span class="text-slate-300/70 italic">Belum ada catatan...</span>'}</div>
             </div>
-            
-            <div class="pt-3 pb-3.5 border-t border-b border-sky-500/20 mb-4 space-y-2.5">
-              <label class="text-[10px] uppercase text-sky-300 block font-bold tracking-wider">Penanggung Jawab:</label>
+
+            <div class="pt-3 pb-3.5 border-t border-b border-white/10 mb-4 space-y-2.5">
+              <label class="text-[10px] uppercase text-sky-200 block font-bold tracking-wider">Penanggung Jawab:</label>
               ${avatarsHTML}
             </div>
 
-            <div class="mt-3.5 flex justify-between items-center bg-[#0f172a]/85 border border-sky-500/30 rounded-2xl px-3.5 py-2.5 shadow-inner">
-              <span class="text-[10px] uppercase text-sky-300 font-bold tracking-wider">Status</span>
-              <select ${canInteract ? `onchange="updateTaskStatus(${task.id}, this.value)"` : 'disabled'} class="text-xs bg-transparent font-bold text-sky-400 focus:outline-none">
-                <option value="todo" ${task.status === 'todo' ? 'selected' : ''} class="bg-[#0f172a] text-slate-200">Belum Dimulai</option>
-                <option value="in-progress" ${task.status === 'in-progress' ? 'selected' : ''} class="bg-[#0f172a] text-slate-200">Sedang Dikerjakan</option>
-                <option value="done" ${task.status === 'done' ? 'selected' : ''} class="bg-[#0f172a] text-slate-200">Selesai</option>
+            <div class="mt-3.5 flex justify-between items-center liquid-field rounded-2xl px-3.5 py-2.5">
+              <span class="text-[10px] uppercase text-sky-200 font-bold tracking-wider">Status</span>
+              <select ${canInteract ? `onchange="updateTaskStatus(${task.id}, this.value)"` : 'disabled'} class="text-xs bg-transparent font-bold text-sky-200 focus:outline-none">
+                <option value="todo" ${task.status === 'todo' ? 'selected' : ''} class="bg-[#0b161d] text-slate-100">Belum Dimulai</option>
+                <option value="in-progress" ${task.status === 'in-progress' ? 'selected' : ''} class="bg-[#0b161d] text-slate-100">Sedang Dikerjakan</option>
+                <option value="done" ${task.status === 'done' ? 'selected' : ''} class="bg-[#0b161d] text-slate-100">Selesai</option>
               </select>
             </div>`;
 
@@ -1534,91 +1517,76 @@
       }
     }
 
-    function getMemberRowStyle(assignees) {
-      if (!assignees || assignees.length === 0) return 'background-color: rgba(15, 23, 42, 0.45);';
-      
-      const primaryName = assignees[0];
-      const colorMap = {
-        'Fajar': 'background-color: rgba(14, 165, 233, 0.15); border-left: 3px solid #0ea5e9;',
-        'Ria': 'background-color: rgba(236, 72, 153, 0.15); border-left: 3px solid #ec4899;',
-        'Tri': 'background-color: rgba(16, 185, 129, 0.15); border-left: 3px solid #10b981;',
-        'Fia': 'background-color: rgba(168, 85, 247, 0.15); border-left: 3px solid #a855f7;',
-        'bayu': 'background-color: rgba(6, 182, 212, 0.15); border-left: 3px solid #06b6d4;',
-        'haryati': 'background-color: rgba(239, 68, 68, 0.15); border-left: 3px solid #ef4444;',
-        'paryamto': 'background-color: rgba(217, 70, 239, 0.15); border-left: 3px solid #d946ef;',
-        'taswin': 'background-color: rgba(249, 115, 22, 0.15); border-left: 3px solid #f97316;',
-        'teguh': 'background-color: rgba(99, 102, 241, 0.15); border-left: 3px solid #6366f1;',
-        'uba': 'background-color: rgba(34, 197, 94, 0.15); border-left: 3px solid #22c55e;',
-        'wahyu': 'background-color: rgba(225, 29, 72, 0.15); border-left: 3px solid #e11d48;',
-        'Aliyadi': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;',
-        'Rei': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;',
-        'enggar': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;',
-        'Majid': 'background-color: rgba(250, 204, 21, 0.15); border-left: 3px solid #facc15;'
-      };
-
-      return colorMap[primaryName] || 'background-color: rgba(15, 23, 42, 0.45); border-left: 3px solid #38bdf8;';
-    }
-
     function renderRekapanTable() {
-      const rekapanBody = document.getElementById('rekapan-table-body');
-      rekapanBody.innerHTML = '';
+      const glassStack = document.getElementById('rekapan-glass-stack');
+      glassStack.innerHTML = '';
+
       const searchQuery = document.getElementById('searchInput').value.toLowerCase();
       const priorityQuery = document.getElementById('priorityFilter').value;
 
       const activeTasks = tasks.filter(t => {
         if (t.status === 'done') return false;
-
         if (priorityQuery !== 'all' && t.priority !== priorityQuery) return false;
         if (searchQuery && !t.title.toLowerCase().includes(searchQuery) && !t.assignees.some(a => a.toLowerCase().includes(searchQuery))) return false;
         return true;
       });
 
       if (activeTasks.length === 0) {
-        rekapanBody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-400 italic">Tidak ada data penugasan aktif.</td></tr>`;
+        glassStack.innerHTML = `<div class="liquid-pane p-8 text-center text-xs text-slate-300 italic">Tidak ada data penugasan aktif.</div>`;
         return;
       }
 
       activeTasks.forEach((task, index) => {
-        const row = document.createElement('tr');
-        row.style = getMemberRowStyle(task.assignees);
-        row.className = "border-b border-sky-500/15 hover:bg-sky-500/10 transition";
+        const pane = document.createElement('div');
+        pane.className = `liquid-pane p-5`;
 
-        let assigneesHTML = '<div class="flex flex-col gap-1.5">';
-        assigneesHTML += getTypeBadge(task.assignees);
-        assigneesHTML += '<div class="flex items-center gap-1.5 flex-wrap mt-1">';
+        let assigneesTokens = '<div class="flex flex-wrap items-center gap-2.5 mt-2.5">';
         task.assignees.forEach(name => {
           const m = teamMembers[name] || { role: 'Member', photo: 'https://i.pravatar.cc/150' };
-          assigneesHTML += `
-            <div class="inline-flex items-center gap-1.5 bg-[#0f172a]/80 px-2.5 py-1 rounded-xl border border-sky-500/25 shadow-sm">
-              <img src="${m.photo}" class="w-5 h-5 rounded-full object-cover">
-              <span class="text-[11px] font-semibold text-sky-200">${name}</span>
-            </div>`;
+          assigneesTokens += `
+            <span class="inline-flex items-center gap-2 liquid-token px-3 py-1.5 rounded-full text-xs font-semibold text-sky-100">
+              <img src="${m.photo}" class="w-8 h-8 rounded-full object-cover ring-1 ring-sky-300/50">
+              ${name}
+            </span>`;
         });
-        assigneesHTML += '</div></div>';
+        assigneesTokens += '</div>';
 
-        let statusActionHTML = '';
+        let statusControl = '';
         if (isAdmin() || task.assignees.includes(currentUser)) {
-          statusActionHTML = `
-            <div class="flex items-center justify-center gap-2">
-              <select onchange="updateTaskStatus(${task.id}, this.value)" class="text-xs bg-[#0f172a]/90 font-bold text-sky-400 border border-sky-500/30 rounded-xl px-2.5 py-1.5 focus:outline-none shadow-inner">
-                <option value="todo" ${task.status === 'todo' ? 'selected' : ''}>Belum Dimulai</option>
-                <option value="in-progress" ${task.status === 'in-progress' ? 'selected' : ''}>Dikerjakan</option>
-                <option value="done" ${task.status === 'done' ? 'selected' : ''}>Selesai</option>
-              </select>
-            </div>`;
+          statusControl = `
+            <select onchange="updateTaskStatus(${task.id}, this.value)" class="text-xs liquid-field font-bold text-sky-200 rounded-xl px-3 py-1.5 focus:outline-none">
+              <option value="todo" ${task.status === 'todo' ? 'selected' : ''} class="bg-[#0b161d] text-slate-100">Belum Dimulai</option>
+              <option value="in-progress" ${task.status === 'in-progress' ? 'selected' : ''} class="bg-[#0b161d] text-slate-100">Dikerjakan</option>
+              <option value="done" ${task.status === 'done' ? 'selected' : ''} class="bg-[#0b161d] text-slate-100">Selesai</option>
+            </select>`;
         } else {
-          statusActionHTML = `<span class="text-slate-400 text-[11px] font-medium">${task.status === 'todo' ? 'Belum Dimulai' : 'Dikerjakan'}</span>`;
+          statusControl = `<span class="liquid-token text-slate-200 text-[11px] font-medium px-3 py-1 rounded-full">${task.status === 'todo' ? 'Belum Dimulai' : 'Dikerjakan'}</span>`;
         }
 
-        row.innerHTML = `
-          <td class="py-4 px-4 align-top">${assigneesHTML}</td>
-          <td class="py-4 px-4 align-top font-bold text-white formatted-text">${formatNumberedText(task.title)}</td>
-          <td class="py-4 px-4 align-top whitespace-nowrap">${getPriorityBadge(task.priority)}</td>
-          <td class="py-4 px-4 align-top whitespace-nowrap">${getDueDateBadge(task.deadline || task.dueDate, task.status)}</td>
-          <td class="py-4 px-4 align-top text-slate-300 font-medium formatted-text">${formatNumberedText(task.note) || '<span class="text-slate-500 italic">-</span>'}</td>
-          <td class="py-4 px-4 align-top text-center whitespace-nowrap">${statusActionHTML}</td>
+        pane.innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div class="space-y-2 lg:w-[54%]">
+              <div class="flex items-center flex-wrap gap-2">
+                ${getTypeBadge(task.assignees)}
+                ${getPriorityBadge(task.priority)}
+                ${getDueDateBadge(task.deadline || task.dueDate, task.status)}
+              </div>
+              <h3 class="text-sm font-bold text-white formatted-text pt-1">${formatNumberedText(task.title)}</h3>
+              ${assigneesTokens}
+            </div>
+
+            <div class="lg:w-[46%] flex flex-col justify-between gap-3">
+              <div class="liquid-field p-4 rounded-2xl text-xs text-slate-200 formatted-text min-h-[104px] leading-relaxed">
+                <span class="block text-[10px] uppercase tracking-wider font-bold text-sky-200/90 mb-1.5">Catatan</span>
+                ${formatNumberedText(task.note) || '<span class="text-slate-300/70 italic">-</span>'}
+              </div>
+              <div class="flex items-center justify-end gap-2">
+                ${statusControl}
+              </div>
+            </div>
+          </div>
         `;
-        rekapanBody.appendChild(row);
+        glassStack.appendChild(pane);
       });
     }
 
@@ -1646,11 +1614,11 @@
       const doc = new jsPDF('l', 'mm', 'a4');
 
       doc.setFontSize(16);
-      doc.setTextColor(14, 165, 233);
+      doc.setTextColor(56, 189, 248);
       doc.text("Laporan Penugasan Tim Rumah Negara (SiMPan RN)", 14, 15);
-      
+
       doc.setFontSize(10);
-      doc.setTextColor(150, 150, 150);
+      doc.setTextColor(150, 180, 200);
       doc.text(`Dicetak pada: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, 14, 22);
 
       const tableRows = [];
@@ -1673,7 +1641,7 @@
         head: [['No', 'Judul Tugas', 'Penanggung Jawab', 'Prioritas', 'Deadline', 'Status', 'Catatan']],
         body: tableRows,
         theme: 'grid',
-        headStyles: { fillColor: [15, 23, 42], textColor: [56, 189, 248], fontStyle: 'bold' },
+        headStyles: { fillColor: [9, 21, 28], textColor: [186, 230, 253], fontStyle: 'bold' },
         styles: { fontSize: 9, cellPadding: 4 }
       });
 
